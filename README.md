@@ -32,3 +32,7 @@ Handy is referenced as a pinned assessment submodule, not yet adopted as runnabl
 ## Working rules
 Use synthetic examples only. Keep clinical audio, transcripts and clinical text on the device. Do not install tools, fetch executable dependencies, run builds, alter workstation policies or bypass NHS restrictions without approval. Documentation creation does not authorise execution or deployment.
 Compare source before selecting a stack or copying code. Preserve licences and attribution; project licensing is pending that assessment.
+
+## Confirmed foundation and privacy contract
+Handy is the chosen application foundation. Existing Verba and MicLens supply verified features, tests and design lessons to integrate into that base. The current pinned reference is not yet a runnable Verba application.
+Clinical transcription and processing must remain entirely on-device. User-initiated public practice-website lookups are permitted for find-my-staff-spellings, with review before dictionary import and no clinical content in requests. See [current decisions](docs/DECISIONS.md), ADR-006 and ADR-007.
