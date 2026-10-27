@@ -19,3 +19,6 @@ A standard clone without recursion leaves the reference directory unpopulated un
 
 Before editing application code, choose whether to import Handy at repository root preserving upstream history or maintain an explicit application directory with a documented upstream update strategy. Do not maintain two desktop shells or add a Python service merely to reuse a small correction function.
 The full upstream MIT licence remains inside the referenced repository; preserve notices in any future source import. Model, dependency and asset terms require separate review.
+
+## Other source references
+Existing Verba v1 is pinned at reference/verba-v1; a selected MicLens source snapshot is in reference/miclens. See [reference guide](../reference/README.md). These are for selective reuse within the Handy-based application, not alternative foundations.

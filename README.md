@@ -36,3 +36,6 @@ Compare source before selecting a stack or copying code. Preserve licences and a
 ## Confirmed foundation and privacy contract
 Handy is the chosen application foundation. Existing Verba and MicLens supply verified features, tests and design lessons to integrate into that base. The current pinned reference is not yet a runnable Verba application.
 Clinical transcription and processing must remain entirely on-device. User-initiated public practice-website lookups are permitted for find-my-staff-spellings, with review before dictionary import and no clinical content in requests. See [current decisions](docs/DECISIONS.md), ADR-006 and ADR-007.
+
+## Reference code material
+[Verba v1 and MicLens references](reference/README.md) are included on the engineering review branch: Verba is a private pinned submodule, and MicLens is a hash-identified local source snapshot. Handy remains the chosen application base. Reference code is not automatically incorporated into the running application.
