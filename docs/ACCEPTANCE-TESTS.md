@@ -13,7 +13,7 @@ Status: specification only; none of these application tests has been run. Use sy
 | AT08 | R07–R10 | Import/update/remove category; unapproved correction is never learned or applied; removing approval removes its effect |
 | AT09 | R09 | Practice lookup only on explicit action; names shown before import; no fuzzy replacement authorised merely by adding spelling |
 | AT10 | R11 | Bluetooth/device loss stops recording visibly; override persists; ready retains no audio; no silent device substitution |
-| AT11 | R05,R03 | Profile switching shows active A–D level and correct preview behaviour; every dictation requires confirmation before paste, not only those with pending suggestions |
+| AT11 | R05,R03,R18 | Profile switching shows active A–D level and correct preview behaviour; every dictation requires confirmation before paste, not only those with pending suggestions |
 | AT12 | R14 | Mid-sentence continuation option prevents unwanted initial capitalisation; distinguish ASR output from added processing capitals |
 | AT13 | R13 | Disable optional LLM: basic dictation and deterministic British spelling remain available; unsupported C/D explained |
 | AT14 | R12 | Light/dark, keyboard navigation, focus visibility and microphone state legibility verified |

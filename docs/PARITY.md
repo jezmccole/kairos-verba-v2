@@ -9,7 +9,7 @@ A feature is complete only when shared behaviour and applicable platform checks 
 | Local ASR/transformation | Not tested | Not tested | Synthetic offline/model suite |
 | Microphone/Bluetooth lifecycle | Not tested | Not tested | Native manual/fault tests |
 | Hotkeys and focus | Not tested | Not tested | Native interaction matrix |
-| Review/paste/session cancellation | Not tested | Not tested | AT03/AT11/AT17/AT18 |
+| Review/paste/session cancellation | Not tested | Not tested | AT03/AT11/AT17/AT18/AT22 |
 | EHR target: EMIS | Not tested | Not tested | Approved target-system evidence |
 | EHR target: SystmOne | Not tested | Not tested | Approved target-system evidence |
 | EHR target: Medicus | Not tested | Not tested | Approved target-system evidence |

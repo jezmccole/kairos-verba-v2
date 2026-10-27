@@ -11,7 +11,7 @@ Incorporate TOP-THREE-HAZARDS.md at this report's controlled revision. Explain r
 | Claim to substantiate | Controls/hazards | Evidence and limitation |
 |---|---|---|
 | Clinical meaning is preserved or uncertain changes visibly reviewed | H001/H004/H005; C001/C004/C005 | Pending model/platform/clinical scenario evidence |
-| Output reaches intended workflow safely or fails visibly | H002/H003/H008/H012/H013; corresponding C IDs | Pending focus/cancel/device/usability evidence |
+| Output reaches intended workflow safely or fails visibly | H002/H003/H008/H012/H013/H016; corresponding C IDs | Pending focus/cancel/device/usability evidence |
 | Clinical content remains on-device and appropriately transient | H006/H007/H009; corresponding C IDs | Pending network/storage/lookup isolation evidence |
 | Changes, operation and deployment remain controlled | H010/H011/H014/H015; corresponding C IDs | Pending release inventory, incident/rollback and local handover evidence |
 

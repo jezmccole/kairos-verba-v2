@@ -176,7 +176,7 @@ Update JSON and this readable view together. Git history plus change-review reco
 - Requirements: R18, R05, R10. Planned verification: AT22 in [acceptance plan](../ACCEPTANCE-TESTS.md).
 - Implementation refs: none. Verification/effectiveness evidence: none. New hazards from controls: review pending.
 - Initial risk: S/L/score not assessed. Residual risk: S/L/score not assessed. Clinical scenario interview and rationale pending.
-- Deployer control: Confirm the shipped build defaults to insertion review; any change to that default follows the documented change-assessment process rather than local override.
+- Deployer control: Confirm the shipped build defaults to insertion review; any change to that default follows the documented change-assessment process; this is the current default, revisable via change-assessment (ADR-009).
 - Status: open; controls proposed; residual-risk acceptance not granted. Identified 27 October 2026. Review at affected change and before release.
 
 ## Hazard record contract

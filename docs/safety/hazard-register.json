@@ -845,7 +845,7 @@
         "rationale": null
       },
       "review_due": "At next affected design change and before release",
-      "deployment_control": "Confirm the shipped build defaults to insertion review; any change to that default follows the documented change-assessment process rather than local override."
+      "deployment_control": "Confirm the shipped build defaults to insertion review; any change to that default follows the documented change-assessment process; this is the current default, revisable via change-assessment (ADR-009)."
     }
   ],
   "controls": [
@@ -1116,7 +1116,7 @@
     {
       "id": "SR003",
       "date": "2026-10-27",
-      "scope": "Carried forward one decision from reviewing the prior Kairos-Verba (v1) implementation: review-before-insert must be universal and non-configurable, not conditional on flagged suggestions. Added R18, H016/C016, AT22, and named EHR targets (EMIS/SystmOne/Medicus) in the parity gate.",
+      "scope": "Carried forward one decision from reviewing the prior Kairos-Verba (v1) implementation: review-before-insert should be universal by default (revisable via change-assessment, ADR-009), not conditional on flagged suggestions. Added R18, H016/C016, AT22, and named EHR targets (EMIS/SystmOne/Medicus) in the parity gate.",
       "hazard_ids": [
         "H016"
       ],
