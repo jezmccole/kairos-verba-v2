@@ -795,6 +795,57 @@
       },
       "review_due": "At next affected design change and before release",
       "deployment_control": "Report incidents locally; remove runtime data/access on retirement"
+    },
+    {
+      "id": "H016",
+      "title": "Baseline application auto-paste skips default clinician review",
+      "cause": "Pinned Handy baseline pastes transcribed/post-processed text automatically after a configurable delay, with no confirm step; this default is inherited unless explicitly overridden.",
+      "harm": "Unreviewed ASR or local-model error reaches the patient record before a clinician can catch it.",
+      "lifecycle": "Insertion; integration",
+      "requirement_ids": [
+        "R18",
+        "R05",
+        "R10"
+      ],
+      "control_ids": [
+        "C016"
+      ],
+      "test_ids": [
+        "AT22"
+      ],
+      "owner_role": "Desktop engineer + clinical reviewer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Confirm the shipped build defaults to insertion review; any change to that default follows the documented change-assessment process rather than local override."
     }
   ],
   "controls": [
@@ -1007,6 +1058,20 @@
       "verification_evidence_ids": [],
       "effectiveness_evidence_ids": [],
       "new_hazards_review": "pending"
+    },
+    {
+      "id": "C016",
+      "description": "Override baseline immediate-paste default as the current working default, not a fixed architectural gate; require an explicit confirm action before every insertion regardless of whether the safety reviewer flagged suggestions, using the existing review capture state. Experience-based, not yet evidenced against this implementation; revisit through ordinary change-assessment as evidence accumulates, unlike the on-device-processing contract (ADR-007), which stays non-negotiable.",
+      "hazard_ids": [
+        "H016"
+      ],
+      "status": "proposed",
+      "owner_role": "Desktop engineer + clinical reviewer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
     }
   ],
   "evidence": [],
@@ -1047,6 +1112,15 @@
         "H014"
       ],
       "conclusion": "No runtime control implemented or accepted. Existing upstream remote/persistence behaviour remains prohibited for clinical use; hosted synthetic/source-only builds do not establish safety."
+    },
+    {
+      "id": "SR003",
+      "date": "2026-10-27",
+      "scope": "Carried forward one decision from reviewing the prior Kairos-Verba (v1) implementation: review-before-insert must be universal and non-configurable, not conditional on flagged suggestions. Added R18, H016/C016, AT22, and named EHR targets (EMIS/SystmOne/Medicus) in the parity gate.",
+      "hazard_ids": [
+        "H016"
+      ],
+      "conclusion": "Documentation only; no application code exists yet. Control proposed, not implemented or verified. No risk accepted."
     }
   ]
 }

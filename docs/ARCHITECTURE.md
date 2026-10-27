@@ -12,7 +12,7 @@ Every arrow carrying clinical material remains on-device. Cancel/error releases 
 - Safety reviewer: compares source/output for medication tokens, numeric values, units, negation and uncertainty; surfaces risky edits. Heuristics cannot establish clinical equivalence.
 - Vocabulary manager: versioned categories, approved terms versus explicit replacements, local import and reviewed learning.
 - Review UI: raw/processed views, suggestions, explicit acceptance and final editable text.
-- Output adapter: platform-specific insertion and clipboard behaviour; verify focus before paste and fail visibly on target changes.
+- Output adapter: platform-specific insertion and clipboard behaviour; verify focus before paste and fail visibly on target changes. Current default: an explicit per-dictation confirm action before paste, whether or not the safety reviewer flagged suggestions, overriding the baseline application's default immediate-paste behaviour (R18). Experience-based, not architecturally fixed; revisit via ordinary change-assessment as evidence accumulates — unlike the on-device-processing boundary (ADR-007), which is non-negotiable.
 - Settings/model manager: device-local paths and user preferences, model integrity/licensing metadata.
 - Separate non-clinical network worker: explicit model/update downloads and public staff discovery only; no access to capture/transcript state.
 

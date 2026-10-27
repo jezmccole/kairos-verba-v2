@@ -168,6 +168,17 @@ Update JSON and this readable view together. Git history plus change-review reco
 - Deployer control: Report incidents locally; remove runtime data/access on retirement.
 - Status: open; controls proposed; residual-risk acceptance not granted. Identified 27 October 2026. Review at affected change and before release.
 
+## H016 — Baseline application auto-paste skips default clinician review
+- Lifecycle: Insertion; integration. Cause/trigger: Pinned Handy baseline pastes transcribed/post-processed text automatically after a configurable delay, with no confirm step; this default is inherited unless explicitly overridden.
+- Patient harm: Unreviewed ASR or local-model error reaches the patient record before a clinician can catch it.
+- Proposed control C016: Override baseline immediate-paste default as the current working default, not a fixed architectural gate; require an explicit confirm action before every insertion regardless of whether the safety reviewer flagged suggestions, using the existing review capture state. Experience-based (clinical and prior dictation-product use), not yet evidenced against this implementation; revisit through ordinary change-assessment as evidence accumulates, unlike the on-device-processing contract (ADR-007 in DECISIONS.md), which stays non-negotiable.
+- Owner role: Desktop engineer + clinical reviewer; named owner unassigned.
+- Requirements: R18, R05, R10. Planned verification: AT22 in [acceptance plan](../ACCEPTANCE-TESTS.md).
+- Implementation refs: none. Verification/effectiveness evidence: none. New hazards from controls: review pending.
+- Initial risk: S/L/score not assessed. Residual risk: S/L/score not assessed. Clinical scenario interview and rationale pending.
+- Deployer control: Confirm the shipped build defaults to insertion review; any change to that default follows the documented change-assessment process rather than local override.
+- Status: open; controls proposed; residual-risk acceptance not granted. Identified 27 October 2026. Review at affected change and before release.
+
 ## Hazard record contract
 Each entry must distinguish cause, hazardous situation and patient harm; record retained controls and clinical scenario assumptions when assessed. Maintain owner, initial/residual S/L with rationale and confidence, control mechanism/type, implementation revision, verification and effectiveness evidence, new-hazard review, status, decision authority, review date, transfer recipient/acknowledgement and linked changes/incidents.
 At this intake stage the causal narrative is seeded; detailed scenario decomposition and estimates are intentionally unfinished.

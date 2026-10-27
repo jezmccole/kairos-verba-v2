@@ -1,18 +1,18 @@
 # Safety assessment for every change
 Use before design/implementation and update with results before merge. Applies to code, model/prompt, dependency, configuration, UI/UX, documentation and deployment changes.
 
-- Change ID/PR/commit and affected versions:
-- Safety impact: affected / none, with specific rationale:
-- Hazard IDs Hxxx (new hazards get stable IDs):
-- Patient scenarios, causal paths and changed assumptions:
-- Initial risk judgement, clinical reviewer/date, exposure and uncertainty:
-- Control IDs Cxxx; design mechanism, alternatives and possible new hazards:
-- Implementation files/commit:
-- Verification/effectiveness evidence IDs Exxx and ATxxx; failures/untested cases:
-- Residual judgement and acceptance status; CSO review required:
-- Top-three ranking reviewed; rationale if unchanged:
-- DCB0129 plan/log/report and DCB0160 mirror/transfer impacts:
-- Incident/training/information-for-safe-use/update/rollback effects:
-- Named owner and next review:
+- Change ID/PR/commit and affected versions: SR003 (docs-only; no application code exists yet). Uncommitted at time of writing.
+- Safety impact: affected — closes a documentation gap on the general-case review-before-insert behaviour; no code changed.
+- Hazard IDs Hxxx (new hazards get stable IDs): H016 (new).
+- Patient scenarios, causal paths and changed assumptions: Reviewing the prior Kairos-Verba (v1) implementation (now superseded, not being carried forward as code) surfaced that its final design made review-before-insert universal and non-configurable, while this repo's PRD/ARCHITECTURE wording only explicitly required review when the safety reviewer flagged suggestions (R10/AT11's prior wording), and the pinned Handy baseline's native default is to paste automatically after a configurable delay with no confirm step. A clean dictation with no flagged edit could therefore reach the patient record without clinician review, under the previously-documented behaviour. Also carried forward: naming EMIS/SystmOne/Medicus explicitly in the parity gate (docs/PARITY.md), replacing one generic "EHR target behaviour" row, since the generic wording had no named target and Handy's paste mechanism is generic and untested against any specific clinical system.
+- Initial risk judgement, clinical reviewer/date, exposure and uncertainty: Not assessed (consistent with every other hazard in this register at this stage). No clinical reviewer assigned.
+- Control IDs Cxxx; design mechanism, alternatives and possible new hazards: C016 (new) — override baseline immediate-paste default; require an explicit confirm action before every insertion, using the architecture's existing "review" capture state unconditionally rather than only when suggestions are flagged. This is the current working default, based on clinical and prior dictation-product experience predating any implementation evidence from this app — not a closed decision. Alternative considered: leaving it deployer-configurable per H014; not adopted as today's default, but revisit either option through ordinary change-assessment as evidence accumulates, the same way any other early requirement here would be revised — this is not treated as a special exception requiring more than that. The one hard, non-negotiable gate in this project remains ADR-007's on-device-processing contract (and its staff-lookup exception); nothing else here should be read as carrying that same weight. New hazards from this control: none identified; review pending once implemented.
+- Implementation files/commit: none — no application code exists yet (repo status per CLAUDE.md).
+- Verification/effectiveness evidence IDs Exxx and ATxxx; failures/untested cases: AT22 (new, planned, not run) and AT11 (wording tightened to remove the "immediate paste otherwise" implication). Neither has been executed; no Exxx evidence exists.
+- Residual judgement and acceptance status; CSO review required: Not assessed; not accepted. CSO review required before any acceptance, consistent with every other open hazard here.
+- Top-three ranking reviewed; rationale if unchanged: Reviewed; unchanged (H001/H002/H003). H016 is closely related to H002 but is a distinct root cause (baseline-inherited default vs. focus/session timing); re-ranking the top three requires a clinical scenario interview this change did not perform, so it was left for that process rather than decided here.
+- DCB0129 plan/log/report and DCB0160 mirror/transfer impacts: hazard-register.json (canonical) and HAZARD-LOG.md (prose mirror) updated together; dcb0160/HAZARD-LOG-TEMPLATE.md mirrored with the same H016/C016 row, unassessed, matching every other row's local-acceptance status. Top-three local-review mirror unchanged (H016 not in top three).
+- Incident/training/information-for-safe-use/update/rollback effects: None yet — no deployed build exists. Flagging for whoever scopes the review/draft UI implementation: the architecture's "review" state must be reachable on every dictation path, not only the one the safety reviewer flags.
+- Named owner and next review: Unassigned (per repo convention — named owners are not yet assigned anywhere in this register). Next review: at the next affected design change, and before any release, per H016's own review_due field.
 
 No-impact claims require human review, not a checkbox alone. Changes that bypass, remove or weaken controls require explicit clinical/safety assessment. Agents may propose scores, never invent clinical judgements or sign-offs.
