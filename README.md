@@ -9,6 +9,14 @@ Workspace: `\\sh-gleadless\users\jezmccole\Documents\ChatGPT\🙊 Kairos Verba _
 This is a UNC network-share workspace on the user's Windows environment, not device-local clinical storage. No clinical data may be stored here.
 Git status is recorded in [workspace verification](docs/WORKSPACE-VERIFICATION.md). Private GitHub repository: [jezmccole/kairos-verba-v2](https://github.com/jezmccole/kairos-verba-v2). Verified 27 October 2026. See [contribution guide](CONTRIBUTING.md) for Windows/Mac hand-offs.
 
+## Engineering preparation
+- [Initial source assessment](docs/INITIAL-SOURCE-ASSESSMENT.md)
+- [Recovered source pack and conflicts](docs/SOURCE-RECONCILIATION.md)
+- [Engineering work queue](docs/ENGINEERING-READINESS.md)
+- [Pinned Handy reference and Mac clone instructions](upstream/README.md)
+
+Handy is referenced as a pinned assessment submodule, not yet adopted as runnable Verba code. No dependencies or models have been installed.
+
 ## Read these documents
 - [Sources and limitations](docs/SOURCES.md)
 - [All 23 discovery decisions](docs/DISCOVERY-DECISIONS.md)
