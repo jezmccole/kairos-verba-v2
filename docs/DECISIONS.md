@@ -9,3 +9,12 @@ Accepted direction from Q19. Candidate recognition models and their editing capa
 Proposed. Separate capture, recognition, formatting, optional local transformation, safety review and insertion. Framework and storage are pending source comparison.
 ## ADR-005 — Documentation-only share workspace
 Operational decision for this task. Use the authorised project share for non-clinical documents; clinical runtime storage must be device-local. Never infer that a Windows-visible UNC path is local disk.
+
+## ADR-006 — Handy is the selected application foundation
+Accepted by explicit user direction, 27 October 2026. Start Kairos Verba v2 from Handy's application code and architecture, reflecting the user's preference for its community-developed engineering base. Source comparison now determines what to bring forward and how to integrate it; it no longer decides between Handy and a wholesale alternative shell.
+Retain useful existing Verba clinical vocabulary behaviour, safety contracts, synthetic test cases and reviewed staff-spelling discovery where verified. Learn from MicLens interface and microphone-readiness work once its source is located. Port or adapt these into Handy rather than carrying over a second desktop shell by default.
+The pinned Handy submodule is an assessment reference, not yet an imported or runnable Verba implementation. Selecting the exact release/commit for the application import and preserving upstream history/notices remain engineering tasks. The earlier candidate-only wording in intake documents describes the prior assessment state.
+
+## ADR-007 — Clinical processing boundary and staff lookup exception
+Clinical audio, transcripts, clinical prompts and processed clinical text must remain on the originating device. This is a non-negotiable product contract; no cloud transcription, remote cleanup or silent cloud fallback.
+Website lookups are explicitly permitted for find-my-staff-spellings: a user-initiated public practice-site lookup, followed by review before adding names to a local dictionary. Requests must not include clinical content or patient-derived context, and the lookup component must not access dictation state. This permission is not a general authorisation for other application network features; previously proposed downloads and update checks require separate scope confirmation before implementation.
