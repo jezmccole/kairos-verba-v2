@@ -1,13 +1,73 @@
-# Claude project instructions
-Follow AGENTS.md and docs/safety/README.md before planning or editing.
+# CLAUDE.md
 
-## Clinical safety is part of every change
-Read docs/safety/README.md, RISK-MATRIX.md, TOP-THREE-HAZARDS.md and the canonical hazard register before design work. Use docs/safety/CHANGE-ASSESSMENT.md for every change, including dependencies, models, prompts, UX, settings and deployment.
-Reference Hxxx hazards, Cxxx controls, requirements, tests and Exxx evidence. For no impact, record a specific rationale for human review. Update the full log, top-three priorities, safety-case impacts and DCB0160 mirror together when affected. Run the structural checker in an approved environment and integrate it into every future build/test/release workflow; do not remove it to obtain a pass.
-Use the user as a clinical scenario expert at focused interview points: record likelihood/severity rationale, exposure, confidence and assumptions. Do not invent scores, treat unknown as low, mark proposed controls effective or assume CSO appointment. No clinical release without required risk assessment, evidence and authorised CSO/organisational approvals. Automated checks are not safety assurance.
-Keep real patient/incident evidence out of repository, cloud prompts and CI. Use synthetic material; clinical processing remains on-device. Staff-spelling lookup permission never permits sending clinical content.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Handy is the application foundation. Verba and MicLens code/UX/UI reuse is authorised with applicable notices retained. NHS workstation execution restrictions remain in force. Do not install or build merely because reference-code instructions say to do so.
+Follow AGENTS.md and docs/safety/README.md before planning or editing. Follow docs/SESSION-START.md at the start of every session (status/HEAD/branch/remote check, not reliance on prior chat memory). This repo-level file overrides the workspace- and user-level CLAUDE.md where they conflict.
 
-## Mandatory freshness review on every new request/session
-Follow docs/SESSION-START.md before planning/editing. Re-read actual relevant code and safety records; inspect status, HEAD/branch, latest remote changes and PR/check state. Preserve concurrent/uncommitted work. Prior chat context is not proof of current repository state. Report revision/dirty state and changed assumptions; check remote again before publishing. Record a portable handover with per-platform evidence.
+## What this repository is
+
+A documentation-first workspace for Kairos Verba, a local-only clinical dictation app for Windows/macOS, built on top of **Handy** (<https://github.com/cjpais/Handy>), an open-source Tauri speech-to-text app. Status: discovery and safety groundwork captured; **no Verba application code has been written yet**. Nothing here is a runnable or clinically validated application — read docs/BASELINE.md and docs/PARITY.md before assuming otherwise.
+
+## Development environments
+
+Four contexts are in active use (declared 2026-10-27); the two Windows 11 environments look identical from inside a shell but carry very different authorisation, so state which one applies at session start per `docs/SESSION-START.md`:
+
+- **Mac** — primary dev machine, used with Claude Code, Cursor and Codex. Not NHS-managed; the HARD STOP below does not apply here.
+- **Local Parallels VM (Windows 11) on the Mac** — personal/home, not NHS-managed. Use this for native Windows build/test instead of the NHS machine; it is not subject to the compile/build hard stop.
+- **NHS practice Windows 11 machine (work, secure clinical environment)** — HARD STOP in full force: never compile, build, package, or run unsigned executables, or install anything outside approved IT channels. Source edits only where explicitly safe; use the hosted `handy-baseline.yml` workflow, the Mac, or the Parallels VM for any native Windows compilation.
+- **Windows 11 dev at work on that same NHS clinical machine** — identical hard-stop boundary to the line above; "where safe to do so" covers reading/editing source or docs, never building, compiling, or installing.
+
+## Repository shape
+
+- `docs/` — the actual deliverable so far: `PRD.md`, `ARCHITECTURE.md` (proposed, conceptual, not implemented), `DECISIONS.md` (ADR log, ADR-001..008), `DISCOVERY-DECISIONS.md`, `SOURCE-COMPARISON.md`/`SOURCE-RECONCILIATION.md`, `ROADMAP.md`, `BASELINE.md`, `PARITY.md` (Windows/macOS parity gate).
+- `docs/safety/` — the maintained DCB0129/DCB0160 clinical risk management file. `hazard-register.json` is the canonical structured register (Hxxx hazards, Cxxx controls, Exxx evidence, ATxx tests); `HAZARD-LOG.md` is its prose mirror; `TOP-THREE-HAZARDS.md`, `RISK-MATRIX.md`, `CHANGE-ASSESSMENT.md` (template to fill per change), `dcb0160/` (commissioner/deployer mirror).
+- `apps/verba` — git submodule, pinned to Handy at a fixed commit (`7bfb2e2c9...` — see `docs/BASELINE.md`/`upstream/README.md` for the current SHA). This is the chosen build baseline, **currently unmodified upstream source**, not yet a Verba implementation. Its own `AGENTS.md`/`CLAUDE.md`/`BUILD.md` are upstream Handy's instructions (Tauri 2 + Rust backend in `src-tauri/`, React/TS frontend in `src/`) — read those, don't duplicate them here, when working inside that tree.
+- `upstream/handy` — a second pinned Handy submodule kept purely as a read-only assessment reference (predates `apps/verba`).
+- `reference/verba-v1` (submodule) and `reference/miclens` (local hashed snapshot) — prior Kairos projects (vocabulary handling, safety contracts, mic-lifecycle UI) retained for selective porting into the Handy-based app, not alternative runtimes. See `reference/README.md` before reusing anything from them.
+- `scripts/check_clinical_safety.py` + `scripts/test_clinical_safety_checker.py` — structural traceability linter over `hazard-register.json` (ID formats, risk-score/band math, top-three validity, acceptance completeness). Gates both GitHub workflows. It validates structure only — **it is not a safety approval**.
+- `.github/workflows/clinical-safety.yml` — runs the two scripts above on every PR/push to `main`/`engineering/source-readiness`.
+- `.github/workflows/handy-baseline.yml` — hosted-runner-only job that re-checks-out the pinned Handy commit, verifies its SHA, and compiles frontend + native (`bun run build`, `cargo build --locked`) on Windows x64 and macOS ARM64. It never runs, packages, or signs the app.
+
+## Token-efficient retrieval in this repo
+
+- Index `apps/verba/`, `upstream/handy/`, `reference/verba-v1/`, `reference/miclens/` with jCodeMunch (`index_folder`) rather than Read/Grep — these are large upstream/reference trees (Rust+TS Tauri app, C# WinForms snapshot) that are never meant to be read in full. Use `search_symbols`/`search_text`/`get_symbol_source` inside them; a direct read is only for one already-known file.
+- Index `docs/` and `docs/safety/` with jDocMunch (`index_local`) and use `search_sections`/`get_section` instead of opening files whole. `docs/safety/HAZARD-LOG.md` (~17K) and `hazard-register.json` (~32K) are the largest files in the repo and are almost never needed in full — look up the specific Hxxx/Cxxx/Exxx/ATxx ID instead.
+- Reach for Serena for the cross-tree reasoning the source-comparison work actually needs: comparing `reference/verba-v1`, `reference/miclens`, and `apps/verba` before porting anything (ADR-002), and for any future refactor once `apps/verba` stops being a pinned-unmodified submodule.
+- RTK condenses Bash output automatically (user-level config) — run `cargo build`, `bun install`, `playwright test`, etc. normally and read the condensed result; only re-run via `rtk bypass` if a result looks truncated, empty when output was clearly expected, or contradicts its exit code.
+
+## Commands
+
+Safety checker (no dependencies beyond Python 3, runs anywhere including the NHS workstation):
+
+```bash
+python3 scripts/check_clinical_safety.py
+python3 scripts/test_clinical_safety_checker.py
+```
+
+Submodule init (any approved environment with a clean, synchronised checkout):
+
+```bash
+git submodule update --init upstream/handy reference/verba-v1 apps/verba
+```
+
+Handy app build/lint/test — **only in an approved/hosted environment, never on the NHS workstation** (see Hard constraints below). Canonical commands live in `apps/verba/AGENTS.md`; summary:
+
+```bash
+cd apps/verba
+bun install --frozen-lockfile
+bun run tauri dev      # dev run
+bun run build           # frontend only (tsc + vite)
+cargo build --locked --manifest-path src-tauri/Cargo.toml   # native, no run/package
+bun run lint             # eslint; lint:fix to autofix
+bun run format           # prettier + cargo fmt
+bun run test:playwright  # e2e
+```
+
+There is no test suite for the parent repo itself beyond the two safety scripts above.
+
+## Hard constraints specific to this repo
+
+- **Submodules stay pinned and unmodified.** `apps/verba` and `upstream/handy` must track the exact recorded upstream commit; do not edit inside them. Importing Verba-specific changes is a deliberate decision not yet made (see "Next implementation" in `docs/BASELINE.md`) — don't let changes accumulate silently in the submodule.
+- **Every change needs a safety-change entry.** Code, model/prompt, dependency, config, UX, docs, or deployment changes all go through `docs/safety/CHANGE-ASSESSMENT.md`, referencing hazard/control/evidence/test IDs from `hazard-register.json`. "No impact" requires a specific written rationale, not a checkbox — see `docs/safety/README.md` and `AGENTS.md`.
+- **On-device-only clinical data**, synthetic fixtures only in repo/CI/chat. The one carved-out exception is a user-initiated public staff-spelling lookup (ADR-007 in `docs/DECISIONS.md`); it must never carry clinical content and must not touch dictation state.
+- **No builds, installs, or executable launches on the NHS Windows workstation** without approval (per the global HARD STOP policy and `AGENTS.md`); use the hosted `handy-baseline.yml` workflow or an approved Mac/hosted environment instead.
