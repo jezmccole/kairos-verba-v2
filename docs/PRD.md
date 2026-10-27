@@ -1,0 +1,31 @@
+# Product requirements
+## Purpose and scope
+Provide dependable on-device dictation for clinical work while preserving Handy's simplicity. Integrate proven existing functionality after source assessment. No diagnosis, prescribing or generation of missing clinical facts is in scope.
+
+| ID | Requirement | Discovery |
+|---|---|---|
+| R01 | Windows and macOS shared experience; exception register for platform differences | 4,20 |
+| R02 | Multiple local recognition engines, model management and offline dictation after model provisioning | 5,19,21 |
+| R03 | A–D output levels with visible active level and raw/processed comparison during the workflow | 5,18 |
+| R04 | Contextual punctuation default plus explicit commands; configurable dates, measurements and fillers | 6–8 |
+| R05 | Manually selected profiles containing editing level, preview/paste and formatting settings | 9,18 |
+| R06 | Switchable British English enabled by default, independent of ASR engine | 10 |
+| R07 | Managed import/update/removal of vocabulary and individually enabled categories | 11–13 |
+| R08 | Personal, staff, medication, clinical, specialty and abbreviation categories | 13 |
+| R09 | Reviewed public practice-website staff discovery; approved spelling does not authorise fuzzy substitution | 13 |
+| R10 | Remember corrections only on approval; uncertain clinical changes require confirmation | 14,22 |
+| R11 | Persistent microphone readiness options, Bluetooth detection, manual override and distinct states | 17 |
+| R12 | Handy simplicity, Kairos branding and MicLens inspiration; light/dark and accessible keyboard operation | 15,16 |
+| R13 | Recommended local model, advanced selection, ASR capability evaluation before separate LLM choice | 19 |
+| R14 | Configurable initial capitalisation, including mid-sentence continuation | Additional observation |
+| R15 | No clinical data leaves the device; no silent cloud fallback | 21 |
+| R16 | Source comparison precedes stack selection and implementation | 1,3,23 |
+
+## Output contracts
+A preserves recognised words with optional explicit user-selected deterministic formatting. B improves punctuation, grammar and hesitations without adding facts. C produces readable clinical prose without altering meaning. D places supplied content into clinical headings and omits unprovided facts. These are proposed testable contracts for the agreed levels.
+Keep raw recognition immutable during the active workflow; display transformations as a separate version. This does not imply permanent transcript history.
+
+## Interaction and failure behaviour
+Ready means microphone available, not audio retained. Recording and processing must be unmistakable. Device loss stops capture and produces a visible error; never silently switch devices during capture.
+Profiles must show the active output level. Immediate paste cannot bypass pending clinical suggestions; route those cases to review. Unsupported model capability must be explained with a safe basic-dictation path.
+No accuracy, latency, memory or hardware promises yet: measure synthetic benchmarks on approved hardware, set budgets before release and publish results per platform.

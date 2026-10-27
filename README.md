@@ -1,0 +1,26 @@
+# Kairos Verba v2
+
+A new documentation-first workspace for a Kairos-branded, entirely local clinical dictation application for Windows and macOS. Intended primarily for clinicians, with potential wider NHS use.
+
+Status: discovery decisions captured; source comparison and implementation pending. This is not a runnable application or a clinically validated release.
+
+## Location and repository status
+Workspace: `\\sh-gleadless\users\jezmccole\Documents\ChatGPT\🙊 Kairos Verba _ Medical Scribe\kairos-verba-v2`.
+This is a UNC network-share workspace on the user's Windows environment, not device-local clinical storage. No clinical data may be stored here.
+Git status is recorded in [workspace verification](docs/WORKSPACE-VERIFICATION.md). Private GitHub repository: [jezmccole/kairos-verba-v2](https://github.com/jezmccole/kairos-verba-v2). Verified 27 October 2026. See [contribution guide](CONTRIBUTING.md) for Windows/Mac hand-offs.
+
+## Read these documents
+- [Sources and limitations](docs/SOURCES.md)
+- [All 23 discovery decisions](docs/DISCOVERY-DECISIONS.md)
+- [Product requirements](docs/PRD.md)
+- [Handy, Kairos Verba and MicLens comparison plan](docs/SOURCE-COMPARISON.md)
+- [Proposed architecture](docs/ARCHITECTURE.md)
+- [Security and privacy](docs/SECURITY-PRIVACY.md)
+- [Safety and acceptance tests](docs/ACCEPTANCE-TESTS.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Architecture decision log](docs/DECISIONS.md)
+- [Change log](CHANGELOG.md)
+
+## Working rules
+Use synthetic examples only. Keep clinical audio, transcripts and clinical text on the device. Do not install tools, fetch executable dependencies, run builds, alter workstation policies or bypass NHS restrictions without approval. Documentation creation does not authorise execution or deployment.
+Compare source before selecting a stack or copying code. Preserve licences and attribution; project licensing is pending that assessment.

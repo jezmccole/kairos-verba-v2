@@ -1,0 +1,24 @@
+# No clinical data, secrets or runtime state in source control
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+clinical-data/
+recordings/
+transcripts/
+runtime-data/
+logs/
+models/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+target/
+dist/
+build/
