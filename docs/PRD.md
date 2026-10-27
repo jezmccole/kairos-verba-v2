@@ -29,3 +29,7 @@ Keep raw recognition immutable during the active workflow; display transformatio
 Ready means microphone available, not audio retained. Recording and processing must be unmistakable. Device loss stops capture and produces a visible error; never silently switch devices during capture.
 Profiles must show the active output level. Immediate paste cannot bypass pending clinical suggestions; route those cases to review. Unsupported model capability must be explained with a safe basic-dictation path.
 No accuracy, latency, memory or hardware promises yet: measure synthetic benchmarks on approved hardware, set budgets before release and publish results per platform.
+
+## Confirmed implementation direction — 27 October 2026
+Handy is the selected application foundation. Integrate verified useful features, safety contracts and test cases from existing Verba, and interface/microphone lessons from MicLens. Comparison work determines integration choices, not whether to start from a different desktop application.
+All clinical transcription and processing remains on-device without exception. Public website lookups are permitted specifically for find-my-staff-spellings, initiated by the user and followed by review. No clinical audio, text, prompts or patient context may enter those requests. Other network features are not authorised by this staff-lookup exception. See ADR-006 and ADR-007 in DECISIONS.md.
