@@ -1068,7 +1068,9 @@
       "status": "proposed",
       "owner_role": "Desktop engineer + clinical reviewer",
       "owner_name": null,
-      "implementation_refs": [],
+      "implementation_refs": [
+        "apps/verba branch verba/review-before-insert commit b9bf152d (local spike, not adopted; see docs/safety/changes/CA-001-review-before-insert.md)"
+      ],
       "verification_evidence_ids": [],
       "effectiveness_evidence_ids": [],
       "new_hazards_review": "pending"
@@ -1131,6 +1133,17 @@
         "H007"
       ],
       "conclusion": "No clinical control relied on automatic compiles. Hosted compile evidence from 27 October 2026 remains historical only. Windows compilation has no current automatic route; Parallels VM or Mac cross-compile to be decided when needed. No risk accepted."
+    },
+    {
+      "id": "SR005",
+      "date": "2026-10-27",
+      "scope": "Review-before-insert spike in Handy (local branch verba/review-before-insert, commit b9bf152d): every dictation is held in a review window and pasted only after explicit Insert, after the original target app is restored and confirmed frontmost; otherwise nothing is pasted. Parent submodule pointer unchanged. Assessment: docs/safety/changes/CA-001-review-before-insert.md.",
+      "hazard_ids": [
+        "H016",
+        "H002",
+        "H003"
+      ],
+      "conclusion": "C016 implementation refs recorded; status stays proposed. Build, lint and unit-test checks pass on macOS only; AT22 not run, Windows not compiled, EHR targets untested. Source-ownership decision required before adoption. No risk accepted."
     }
   ]
 }

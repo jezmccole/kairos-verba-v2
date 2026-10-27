@@ -1,0 +1,42 @@
+# CA-001 — Review before insert (spike)
+Filled from [CHANGE-ASSESSMENT.md](../CHANGE-ASSESSMENT.md). Register entry: SR005. Draft engineering assessment, not a clinical sign-off.
+
+- Change ID/PR/commit and affected versions: Handy commit `b9bf152d` on local branch `verba/review-before-insert` inside `apps/verba`, based on pinned `7bfb2e2c`. **Spike only.** The parent submodule pointer is unchanged, the branch is unpushed, and no build is released. Adoption waits on the source-ownership decision (fork or import, BASELINE.md "Next implementation").
+- Safety impact: affected. This changes insertion behaviour, the last step before text reaches a patient record.
+- Hazard IDs: H016 (primary). It also touches H002 (wrong-target insertion) and H003 (lost dictation). No new hazard IDs proposed; see "possible new hazards" below.
+- Patient scenarios, causal paths and changed assumptions:
+  - Baseline Handy pasted every transcription straight away, so recognition or post-processing errors could reach the record unread.
+  - Now every non-empty dictation is held in a review window until Insert or Cancel.
+  - Changed assumption: the clinician now has to switch attention to the review window for every dictation.
+- Initial risk judgement, clinical reviewer/date, exposure and uncertainty: not assessed. Needs a human clinical reviewer. Exposure is nil while this is a spike. Uncertainty is high: the workflow hasn't been used and AT22 hasn't been run.
+- Control IDs and design: C016. Mechanism (`src-tauri/src/review.rs`):
+  - Single in-memory slot. A newer dictation replaces an older one, which is never pasted.
+  - The text is dropped on Insert, Cancel, closing the window or global cancel. Nothing new is persisted. Handy's existing history saving is unchanged and out of scope (H007).
+  - The frontmost app is captured when transcription ends (macOS pid, Windows HWND). On Insert, that app is brought back and the code confirms it is in front before calling the unchanged paste path. If that fails, or the target is unknown, nothing is pasted, the text stays in review and a message is shown.
+  - Keys: Esc cancels and Cmd/Ctrl+Enter inserts. Plain Enter does nothing.
+  - No setting can disable review.
+  - Alternatives considered: confirming in the overlay with global hotkeys (focus never moves, but harder to find), and copy-only (no automatic paste, one more step).
+  - Possible new hazards for review:
+    - (a) Review fatigue, leading to Insert without reading. This is the friction ADR-009 already accepts.
+    - (b) Clinicians copying text out of the review window to avoid the step.
+    - (c) Activating the restored app could bring a different window of the same app to the front on macOS (the check is per app, not per window or field).
+    - (d) Text replaced by a fast second dictation before it was read.
+- Implementation files/commit: `review.rs` (new), `actions.rs` (paste thread moved into `spawn_paste`), `lib.rs`, `utils.rs` (global cancel discards review), `capabilities/default.json`, `vite.config.ts`, `src/review/*`, `bindings.ts`, en `translation.json`. Commit `b9bf152d`.
+- Verification/effectiveness evidence and untested cases:
+  - Run on the Mac, 27 Oct 2026:
+    - 5 new review state-machine unit tests pass: replace, stale id, clear, restore, no overwrite.
+    - Full Rust lib suite: 324 pass.
+    - Clippy: no new warnings.
+    - `cargo fmt --check`, Prettier, ESLint and `bun run build` pass.
+    - `cargo build --locked` passes.
+    - `bun run tauri dev` starts with no errors and serves the review page.
+  - These are build checks, not control evidence, so no Exxx is recorded.
+  - **AT22 not run.** It needs a human dictating synthetic speech into TextEdit to check: halt on a clean dictation, Cancel, Insert, switching apps during review, global cancel.
+  - **Windows code not compiled or run.**
+  - Not tested: EHR targets (EMIS, SystmOne, Medicus), multi-monitor, accessibility, the macOS per-window gap in (c), or the global-cancel shortcut's availability during review.
+  - Not unit-tested: the cancelled-generation check, which relies on the existing `was_cancelled_since`.
+- Residual judgement and acceptance status: none. C016 stays **proposed** in the register: implementation refs recorded, not adopted, not verified. CSO review required before adoption.
+- Top-three ranking reviewed: unchanged. Rationale: a spike with no exposure doesn't change ranking.
+- DCB0129/DCB0160 impacts: the DCB0160 template row H016/C016 is unchanged until adoption. Information for safe use (when adopted) should cover: Insert is required, what "nothing was inserted" means, and check the target field before Insert.
+- Incident/training/update/rollback: rollback means deleting the spike branch. The baseline is untouched.
+- Named owner and next review: unassigned (human required). Review at the source-ownership decision or the AT22 run, whichever comes first.
