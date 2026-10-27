@@ -1,13 +1,7 @@
 name: Handy Windows and Mac baseline
+# Manual only (SR004): local Mac builds are the default; run this deliberately when
+# hosted Windows/Mac evidence is actually needed.
 on:
-  push:
-    branches: [engineering/handy-baseline]
-  pull_request:
-    paths:
-      - apps/verba
-      - .github/workflows/handy-baseline.yml
-      - scripts/check_clinical_safety.py
-      - docs/safety/**
   workflow_dispatch:
 permissions:
   contents: read

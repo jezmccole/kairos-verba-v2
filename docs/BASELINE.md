@@ -10,7 +10,8 @@ Git and bundled Node are available on PATH; Bun, Rust/Cargo and CMake were not f
 Source acquisition used approved execution after restricted networking/configuration failed.
 
 ## Hosted baseline checks
-The baseline workflow performs safety structural checks, frontend build and locked native debug compilation on Windows x64 and macOS ARM64. It uses isolated GitHub-hosted runners; no signing, packaging, release publishing, clinical audio or interactive application launch.
+Since SR004 (27 October 2026) the hosted workflow is manual-only (`workflow_dispatch`); native builds run locally on the Mac by default. The last hosted Windows x64 and macOS ARM64 compiles ran on 27 October 2026 against this pinned commit and are historical evidence only. Windows compilation has no current routine route: Parallels Windows 11 VM or Mac cross-compile, to be decided when needed. Pushing commits does not start a compile.
+When dispatched, the baseline workflow performs safety structural checks, frontend build and locked native debug compilation on Windows x64 and macOS ARM64. It uses isolated GitHub-hosted runners; no signing, packaging, release publishing, clinical audio or interactive application launch.
 It checks out the exact Handy source directly, without fetching private Verba reference submodules. Windows Vulkan SDK and SPIRV headers are provisioned on the hosted runner only, following upstream build requirements. Tools/actions are recorded; Bun latest and Rust stable remain moving toolchains until successful environment versions can be selected and pinned.
 The build is a baseline compatibility experiment, not reproducibility or clinical assurance. Hosted downloads contain no clinical content; runtime staff-lookup/privacy contracts remain unchanged.
 Compilation does not verify microphone capture, Bluetooth, shortcuts, clipboard/paste or EHR interactions.

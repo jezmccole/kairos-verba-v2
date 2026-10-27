@@ -1121,6 +1121,16 @@
         "H016"
       ],
       "conclusion": "Documentation only; no application code exists yet. Control proposed, not implemented or verified. No risk accepted."
+    },
+    {
+      "id": "SR004",
+      "date": "2026-10-27",
+      "scope": "Hosted Handy baseline compile (handy-baseline.yml) changed from automatic on push/PR to manual dispatch only; native builds default to the local Mac. Clinical safety structural check workflow unchanged.",
+      "hazard_ids": [
+        "H006",
+        "H007"
+      ],
+      "conclusion": "No clinical control relied on automatic compiles. Hosted compile evidence from 27 October 2026 remains historical only. Windows compilation has no current automatic route; Parallels VM or Mac cross-compile to be decided when needed. No risk accepted."
     }
   ]
 }

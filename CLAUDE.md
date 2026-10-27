@@ -14,7 +14,7 @@ Four contexts are in active use (declared 2026-10-27); the two Windows 11 enviro
 
 - **Mac** — primary dev machine, used with Claude Code, Cursor and Codex. Not NHS-managed; the HARD STOP below does not apply here.
 - **Local Parallels VM (Windows 11) on the Mac** — personal/home, not NHS-managed. Use this for native Windows build/test instead of the NHS machine; it is not subject to the compile/build hard stop.
-- **NHS practice Windows 11 machine (work, secure clinical environment)** — HARD STOP in full force: never compile, build, package, or run unsigned executables, or install anything outside approved IT channels. Source edits only where explicitly safe; use the hosted `handy-baseline.yml` workflow, the Mac, or the Parallels VM for any native Windows compilation.
+- **NHS practice Windows 11 machine (work, secure clinical environment)** — HARD STOP in full force: never compile, build, package, or run unsigned executables, or install anything outside approved IT channels. Source edits only where explicitly safe; build on the Mac or the Parallels VM instead (the hosted `handy-baseline.yml` workflow is manual-only and needs agreement before use).
 - **Windows 11 dev at work on that same NHS clinical machine** — identical hard-stop boundary to the line above; "where safe to do so" covers reading/editing source or docs, never building, compiling, or installing.
 
 ## Repository shape
@@ -26,7 +26,7 @@ Four contexts are in active use (declared 2026-10-27); the two Windows 11 enviro
 - `reference/verba-v1` (submodule) and `reference/miclens` (local hashed snapshot) — prior Kairos projects (vocabulary handling, safety contracts, mic-lifecycle UI) retained for selective porting into the Handy-based app, not alternative runtimes. See `reference/README.md` before reusing anything from them.
 - `scripts/check_clinical_safety.py` + `scripts/test_clinical_safety_checker.py` — structural traceability linter over `hazard-register.json` (ID formats, risk-score/band math, top-three validity, acceptance completeness). Gates both GitHub workflows. It validates structure only — **it is not a safety approval**.
 - `.github/workflows/clinical-safety.yml` — runs the two scripts above on every PR/push to `main`/`engineering/source-readiness`.
-- `.github/workflows/handy-baseline.yml` — hosted-runner-only job that re-checks-out the pinned Handy commit, verifies its SHA, and compiles frontend + native (`bun run build`, `cargo build --locked`) on Windows x64 and macOS ARM64. It never runs, packages, or signs the app.
+- `.github/workflows/handy-baseline.yml` — **manual-only** (`workflow_dispatch`, SR004) hosted-runner job that re-checks-out the pinned Handy commit, verifies its SHA, and compiles frontend + native (`bun run build`, `cargo build --locked`) on Windows x64 and macOS ARM64. It never runs, packages, or signs the app. It does not run on push or PR: local builds are the default, and a hosted run costs GitHub minutes (macOS runners especially), so start it only when hosted Windows/Mac evidence is actually needed and agreed.
 
 ## Token-efficient retrieval in this repo
 
@@ -50,7 +50,7 @@ Submodule init (any approved environment with a clean, synchronised checkout):
 git submodule update --init upstream/handy reference/verba-v1 apps/verba
 ```
 
-Handy app build/lint/test — **only in an approved/hosted environment, never on the NHS workstation** (see Hard constraints below). Canonical commands live in `apps/verba/AGENTS.md`; summary:
+Handy app build/lint/test — **locally on the Mac by default (or the Parallels VM for Windows), never on the NHS workstation** (see Hard constraints below). Canonical commands live in `apps/verba/AGENTS.md`; summary:
 
 ```bash
 cd apps/verba
@@ -70,4 +70,4 @@ There is no test suite for the parent repo itself beyond the two safety scripts 
 - **Submodules stay pinned and unmodified.** `apps/verba` and `upstream/handy` must track the exact recorded upstream commit; do not edit inside them. Importing Verba-specific changes is a deliberate decision not yet made (see "Next implementation" in `docs/BASELINE.md`) — don't let changes accumulate silently in the submodule.
 - **Every change needs a safety-change entry.** Code, model/prompt, dependency, config, UX, docs, or deployment changes all go through `docs/safety/CHANGE-ASSESSMENT.md`, referencing hazard/control/evidence/test IDs from `hazard-register.json`. "No impact" requires a specific written rationale, not a checkbox — see `docs/safety/README.md` and `AGENTS.md`.
 - **On-device-only clinical data**, synthetic fixtures only in repo/CI/chat. The one carved-out exception is a user-initiated public staff-spelling lookup (ADR-007 in `docs/DECISIONS.md`); it must never carry clinical content and must not touch dictation state.
-- **No builds, installs, or executable launches on the NHS Windows workstation** without approval (per the global HARD STOP policy and `AGENTS.md`); use the hosted `handy-baseline.yml` workflow or an approved Mac/hosted environment instead.
+- **No builds, installs, or executable launches on the NHS Windows workstation** without approval (per the global HARD STOP policy and `AGENTS.md`); use the Mac or the Parallels VM instead, or a deliberately dispatched `handy-baseline.yml` run.
