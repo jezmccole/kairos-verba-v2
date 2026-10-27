@@ -39,3 +39,7 @@ Clinical transcription and processing must remain entirely on-device. User-initi
 
 ## Reference code material
 [Verba v1 and MicLens references](reference/README.md) are included on the engineering review branch: Verba is a private pinned submodule, and MicLens is a hash-identified local source snapshot. Handy remains the chosen application base. Reference code is not automatically incorporated into the running application.
+
+## Clinical safety throughout development
+[Clinical risk management file](docs/safety/README.md): DCB0129 plan, [top three hazards](docs/safety/TOP-THREE-HAZARDS.md), full hazard/control register, [risk matrix and clinical interviews](docs/safety/RISK-MATRIX.md), safety case and incident process, plus mirrored DCB0160 deployment templates. Current status: draft, unassessed risks and proposed controls; no clinical release approval.
+AGENTS.md, CLAUDE.md, Cursor rules and the PR template make safety impact assessment part of every change. The safety-traceability check validates structure only and must remain in future build pipelines.

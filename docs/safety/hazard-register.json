@@ -1,0 +1,1038 @@
+{
+  "schema_version": 1,
+  "revision": "0.1-draft",
+  "updated_on": "2026-10-27",
+  "status": "Draft: not a completed safety assessment or release authorisation",
+  "top_three": [
+    "H001",
+    "H002",
+    "H003"
+  ],
+  "hazards": [
+    {
+      "id": "H001",
+      "title": "Altered clinical meaning",
+      "cause": "ASR error, LLM rewriting, filler removal or normalisation changes a medicine, dose, unit, negation or uncertainty.",
+      "harm": "Incorrect treatment or missed care causes patient deterioration.",
+      "lifecycle": "Use; transformation",
+      "requirement_ids": [
+        "R03",
+        "R04",
+        "R10"
+      ],
+      "control_ids": [
+        "C001"
+      ],
+      "test_ids": [
+        "AT03",
+        "AT04",
+        "AT05",
+        "AT06",
+        "AT21"
+      ],
+      "owner_role": "Clinical reviewer + pipeline engineer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Verify meaning in intended workflow; review uncertain changes"
+    },
+    {
+      "id": "H002",
+      "title": "Wrong patient, field or stale-session insertion",
+      "cause": "Focus changes, cross-patient clipboard reuse, asynchronous completion or duplicated paste.",
+      "harm": "Wrong record drives wrong treatment; intended patient misses care.",
+      "lifecycle": "Insertion; deployment",
+      "requirement_ids": [
+        "R03",
+        "R05"
+      ],
+      "control_ids": [
+        "C002"
+      ],
+      "test_ids": [
+        "AT17",
+        "AT18"
+      ],
+      "owner_role": "Desktop engineer + clinical reviewer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Confirm patient/encounter and insertion location before use"
+    },
+    {
+      "id": "H003",
+      "title": "Incomplete or lost dictation accepted as complete",
+      "cause": "Device loss, truncated inference, resource exhaustion or silent failure omits the final plan or warning.",
+      "harm": "Follow-up, escalation or medication instruction is lost and care is delayed.",
+      "lifecycle": "Capture; inference; operation",
+      "requirement_ids": [
+        "R02",
+        "R11",
+        "R13"
+      ],
+      "control_ids": [
+        "C003"
+      ],
+      "test_ids": [
+        "AT10",
+        "AT13",
+        "AT17",
+        "AT20"
+      ],
+      "owner_role": "Audio engineer + clinical reviewer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Provide manual documentation fallback and verify completion"
+    },
+    {
+      "id": "H004",
+      "title": "Unconfirmed vocabulary substitution",
+      "cause": "Fuzzy matching, replacement chaining or imported staff dictionary silently changes clinical terms.",
+      "harm": "Misidentified clinician or medication results in wrong care.",
+      "lifecycle": "Import; transformation",
+      "requirement_ids": [
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "control_ids": [
+        "C004"
+      ],
+      "test_ids": [
+        "AT08",
+        "AT09",
+        "AT03"
+      ],
+      "owner_role": "Vocabulary engineer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Review staff names; approve explicit replacements"
+    },
+    {
+      "id": "H005",
+      "title": "Over-trust in polished output or wrong profile",
+      "cause": "A-D level unclear; automation bias; instructions are misunderstood.",
+      "harm": "Clinician accepts invented or materially altered content.",
+      "lifecycle": "Design; training; use",
+      "requirement_ids": [
+        "R03",
+        "R05",
+        "R12"
+      ],
+      "control_ids": [
+        "C005"
+      ],
+      "test_ids": [
+        "AT04",
+        "AT05",
+        "AT11",
+        "AT14"
+      ],
+      "owner_role": "UX engineer + clinical reviewer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Train users on limitations and review expectations"
+    },
+    {
+      "id": "H006",
+      "title": "Clinical content leaves device",
+      "cause": "Remote provider, diagnostic upload, model endpoint or staff lookup receives dictation state.",
+      "harm": "Confidentiality breach causes distress or loss of trust affecting care; separate information-governance consequences also apply.",
+      "lifecycle": "Architecture; operation",
+      "requirement_ids": [
+        "R15",
+        "R09"
+      ],
+      "control_ids": [
+        "C006"
+      ],
+      "test_ids": [
+        "AT01",
+        "AT02",
+        "AT16"
+      ],
+      "owner_role": "Security engineer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Verify endpoint policies and no clinical content in lookup requests"
+    },
+    {
+      "id": "H007",
+      "title": "Clinical content persists or reaches unintended recipients",
+      "cause": "History, logs, crash dumps, redirected storage or clipboard sync retains sensitive content.",
+      "harm": "Disclosure or cross-patient reuse causes distress or unsafe care.",
+      "lifecycle": "Storage; operation; disposal",
+      "requirement_ids": [
+        "R15"
+      ],
+      "control_ids": [
+        "C007"
+      ],
+      "test_ids": [
+        "AT16",
+        "AT19",
+        "AT18"
+      ],
+      "owner_role": "Security engineer + deployment lead",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Check clipboard history/sync, storage redirection and retention policy"
+    },
+    {
+      "id": "H008",
+      "title": "Unexpected microphone capture or wrong device",
+      "cause": "Readiness confused with dictation; silent device substitution; disconnect/reconnect error.",
+      "harm": "Unrelated speech contaminates record or key speech is missed.",
+      "lifecycle": "Capture; use",
+      "requirement_ids": [
+        "R11",
+        "R12"
+      ],
+      "control_ids": [
+        "C008"
+      ],
+      "test_ids": [
+        "AT10",
+        "AT14"
+      ],
+      "owner_role": "Audio engineer + UX engineer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Validate headset and shared-space workflow; recognise active capture"
+    },
+    {
+      "id": "H009",
+      "title": "Untrusted practice-site content poisons dictionary or escapes lookup boundary",
+      "cause": "Web instructions, redirect, private endpoint fetch or malicious name content affects extraction.",
+      "harm": "Incorrect staff attribution or malicious application behaviour affects care.",
+      "lifecycle": "Staff lookup; import",
+      "requirement_ids": [
+        "R09",
+        "R10",
+        "R15"
+      ],
+      "control_ids": [
+        "C009"
+      ],
+      "test_ids": [
+        "AT09",
+        "AT02"
+      ],
+      "owner_role": "Security engineer + vocabulary engineer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Validate practice URL and staff list before import"
+    },
+    {
+      "id": "H010",
+      "title": "Unsupported model, hardware or language degrades fidelity",
+      "cause": "Wrong model revision, accent/language mismatch or low memory reduces accuracy or latency.",
+      "harm": "Clinical omissions or incorrect text delay or misdirect care.",
+      "lifecycle": "Provisioning; inference; updates",
+      "requirement_ids": [
+        "R01",
+        "R02",
+        "R13"
+      ],
+      "control_ids": [
+        "C010"
+      ],
+      "test_ids": [
+        "AT13",
+        "AT15",
+        "AT20"
+      ],
+      "owner_role": "Model engineer + clinical reviewer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Approve hardware, model and language configuration"
+    },
+    {
+      "id": "H011",
+      "title": "Dependency or model update invalidates controls",
+      "cause": "Handy change, reused component or altered model bypasses safety logic.",
+      "harm": "Previously controlled transcription or insertion error recurs.",
+      "lifecycle": "Supply chain; change; release",
+      "requirement_ids": [
+        "R16",
+        "R15"
+      ],
+      "control_ids": [
+        "C011"
+      ],
+      "test_ids": [
+        "AT03",
+        "AT15",
+        "AT20"
+      ],
+      "owner_role": "Release engineer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Review compatibility and retrain/revalidate after updates"
+    },
+    {
+      "id": "H012",
+      "title": "Local integration or permissions fail insecurely",
+      "cause": "Sidecar exposed, clipboard restoration fails, accessibility permission or EHR integration differs.",
+      "harm": "Misrouting, loss or corruption of clinical documentation.",
+      "lifecycle": "Integration; deployment",
+      "requirement_ids": [
+        "R01",
+        "R05",
+        "R15"
+      ],
+      "control_ids": [
+        "C012"
+      ],
+      "test_ids": [
+        "AT15",
+        "AT18",
+        "AT02"
+      ],
+      "owner_role": "Platform engineer + deployment lead",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Test target applications and local permissions"
+    },
+    {
+      "id": "H013",
+      "title": "Accessibility or mode feedback causes use error",
+      "cause": "Colour-only state, keyboard trap, poor contrast or unclear labels misleads user.",
+      "harm": "Recording/insertion error leads to missing or wrong clinical record.",
+      "lifecycle": "UX; use",
+      "requirement_ids": [
+        "R12",
+        "R11"
+      ],
+      "control_ids": [
+        "C013"
+      ],
+      "test_ids": [
+        "AT14",
+        "AT10",
+        "AT11"
+      ],
+      "owner_role": "UX engineer + clinical reviewer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Assess accessibility needs and usability in practice"
+    },
+    {
+      "id": "H014",
+      "title": "Deployment, training or fallback is unsuitable",
+      "cause": "Unreviewed local workflow, immediate-paste configuration, no downtime procedure or unclear responsibilities.",
+      "harm": "Unsafe reliance on unavailable or misconfigured dictation delays care.",
+      "lifecycle": "Commissioning; deployment; use",
+      "requirement_ids": [
+        "R01",
+        "R05"
+      ],
+      "control_ids": [
+        "C014"
+      ],
+      "test_ids": [
+        "AT11",
+        "AT15",
+        "AT18"
+      ],
+      "owner_role": "Deployment lead + local clinical reviewer",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Own local workflow, training and downtime plan"
+    },
+    {
+      "id": "H015",
+      "title": "Safety incident or retirement fails to trigger action",
+      "cause": "No incident route, ignored near miss, unresolved update defect or incomplete decommissioning.",
+      "harm": "Known error repeats or residual data harms patients.",
+      "lifecycle": "Monitoring; maintenance; decommission",
+      "requirement_ids": [
+        "R15",
+        "R16"
+      ],
+      "control_ids": [
+        "C015"
+      ],
+      "test_ids": [
+        "AT16",
+        "AT19"
+      ],
+      "owner_role": "Safety lead + deployment lead",
+      "owner_name": null,
+      "identified_on": "2026-10-27",
+      "status": "open",
+      "initial": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Awaiting clinical scenario interview; no empirical baseline."
+      },
+      "residual": {
+        "severity": null,
+        "likelihood": null,
+        "score": null,
+        "band": "not_assessed",
+        "rationale": "Controls proposed, not verified."
+      },
+      "clinical_judgement": {
+        "reviewer": null,
+        "date": null,
+        "scenario_assumptions": null,
+        "confidence": null
+      },
+      "evidence_ids": [],
+      "acceptance": {
+        "decision": "not_accepted",
+        "reviewer": null,
+        "date": null,
+        "rationale": null
+      },
+      "review_due": "At next affected design change and before release",
+      "deployment_control": "Report incidents locally; remove runtime data/access on retirement"
+    }
+  ],
+  "controls": [
+    {
+      "id": "C001",
+      "description": "Preserve raw text; compare critical tokens; block unconfirmed meaningful edits; do not generate missing facts.",
+      "hazard_ids": [
+        "H001"
+      ],
+      "status": "proposed",
+      "owner_role": "Clinical reviewer + pipeline engineer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C002",
+      "description": "Bind output to active session; reject stale results; explicit target confirmation and focus-change failure; never claim patient identity was technically verified.",
+      "hazard_ids": [
+        "H002"
+      ],
+      "status": "proposed",
+      "owner_role": "Desktop engineer + clinical reviewer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C003",
+      "description": "Detect device loss/truncation; visible failure/completion state; do not auto-paste partial output; bounded retry/discard and manual fallback.",
+      "hazard_ids": [
+        "H003"
+      ],
+      "status": "proposed",
+      "owner_role": "Audio engineer + clinical reviewer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C004",
+      "description": "Separate approved spelling from explicit replacements; require confirmation for ambiguous terms; reviewed import and change history.",
+      "hazard_ids": [
+        "H004"
+      ],
+      "status": "proposed",
+      "owner_role": "Vocabulary engineer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C005",
+      "description": "Visible active level; raw comparison; no invented facts; review clinical changes; accessible training and appropriate friction.",
+      "hazard_ids": [
+        "H005"
+      ],
+      "status": "proposed",
+      "owner_role": "UX engineer + clinical reviewer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C006",
+      "description": "Enforce local clinical inference at backend; isolate explicit staff lookup from clinical state; outbound canary testing; no cloud fallback or content telemetry.",
+      "hazard_ids": [
+        "H006"
+      ],
+      "status": "proposed",
+      "owner_role": "Security engineer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C007",
+      "description": "Ephemeral buffers; no default history/content logs; validate device-local paths; assess OS clipboard/swap behaviour and clear owned data safely.",
+      "hazard_ids": [
+        "H007"
+      ],
+      "status": "proposed",
+      "owner_role": "Security engineer + deployment lead",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C008",
+      "description": "Distinct readiness/capture/processing states; explicit selection; no silent switch; packet-confirmed readiness; cancel and release reliably.",
+      "hazard_ids": [
+        "H008"
+      ],
+      "status": "proposed",
+      "owner_role": "Audio engineer + UX engineer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C009",
+      "description": "User-initiated public-site fetch only; bounded redirects/size; block private endpoints; treat content as data; review names; dictionary cannot authorise fuzzy replacement.",
+      "hazard_ids": [
+        "H009"
+      ],
+      "status": "proposed",
+      "owner_role": "Security engineer + vocabulary engineer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C010",
+      "description": "Pin model/configuration; evaluate representative synthetic cases and hardware; show capability limits; no unsupported silent downgrade.",
+      "hazard_ids": [
+        "H010"
+      ],
+      "status": "proposed",
+      "owner_role": "Model engineer + clinical reviewer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C011",
+      "description": "Version inventory; safety-impact review for every update; regression and rollback evidence; issue safety report for changed risk.",
+      "hazard_ids": [
+        "H011"
+      ],
+      "status": "proposed",
+      "owner_role": "Release engineer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C012",
+      "description": "Assess actual IPC topology; least privilege; test clipboard/focus and Windows/Mac/EHR combinations; fail visibly; loopback alone is insufficient.",
+      "hazard_ids": [
+        "H012"
+      ],
+      "status": "proposed",
+      "owner_role": "Platform engineer + deployment lead",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C013",
+      "description": "Non-colour state cues; keyboard/focus testing; screen-reader and reduced-motion assessment; user validation.",
+      "hazard_ids": [
+        "H013"
+      ],
+      "status": "proposed",
+      "owner_role": "UX engineer + clinical reviewer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C014",
+      "description": "Deployment-specific DCB0160 review; target-system tests; training; manual fallback; local acceptance of transferred controls.",
+      "hazard_ids": [
+        "H014"
+      ],
+      "status": "proposed",
+      "owner_role": "Deployment lead + local clinical reviewer",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    },
+    {
+      "id": "C015",
+      "description": "Incident/near-miss process; stop-use/rollback criteria; reassess safety case; version audit; decommission plan and evidence.",
+      "hazard_ids": [
+        "H015"
+      ],
+      "status": "proposed",
+      "owner_role": "Safety lead + deployment lead",
+      "owner_name": null,
+      "implementation_refs": [],
+      "verification_evidence_ids": [],
+      "effectiveness_evidence_ids": [],
+      "new_hazards_review": "pending"
+    }
+  ],
+  "evidence": [],
+  "change_reviews": [
+    {
+      "id": "SR001",
+      "date": "2026-10-27",
+      "scope": "Establish lifecycle safety process and initial hazard register",
+      "hazard_ids": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "H008",
+        "H009",
+        "H010",
+        "H011",
+        "H012",
+        "H013",
+        "H014",
+        "H015"
+      ],
+      "conclusion": "Documentation baseline only; all controls proposed; no clinical risk acceptance or application verification."
+    }
+  ]
+}

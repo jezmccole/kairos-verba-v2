@@ -33,3 +33,7 @@ No accuracy, latency, memory or hardware promises yet: measure synthetic benchma
 ## Confirmed implementation direction — 27 October 2026
 Handy is the selected application foundation. Integrate verified useful features, safety contracts and test cases from existing Verba, and interface/microphone lessons from MicLens. Comparison work determines integration choices, not whether to start from a different desktop application.
 All clinical transcription and processing remains on-device without exception. Public website lookups are permitted specifically for find-my-staff-spellings, initiated by the user and followed by review. No clinical audio, text, prompts or patient context may enter those requests. Other network features are not authorised by this staff-lookup exception. See ADR-006 and ADR-007 in DECISIONS.md.
+
+## Lifecycle clinical safety requirement R17
+DCB0129 clinical risk management is part of design, implementation, verification, release, monitoring, maintenance and retirement. Maintain top-three priorities, full technical hazard/control log, proposed severity × likelihood matrix, clinical scenario interviews, control evidence and safety-case/report records in [the safety file](safety/README.md).
+Every change references hazards, controls and mitigations or a reasoned no-impact assessment. Maintain mirrored DCB0160 commissioner/deployer templates and transferred-control traceability. No application approval or residual-risk acceptance is implied by documents or passing automated checks.
