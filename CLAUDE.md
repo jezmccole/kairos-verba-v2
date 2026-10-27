@@ -8,3 +8,6 @@ Use the user as a clinical scenario expert at focused interview points: record l
 Keep real patient/incident evidence out of repository, cloud prompts and CI. Use synthetic material; clinical processing remains on-device. Staff-spelling lookup permission never permits sending clinical content.
 
 Handy is the application foundation. Verba and MicLens code/UX/UI reuse is authorised with applicable notices retained. NHS workstation execution restrictions remain in force. Do not install or build merely because reference-code instructions say to do so.
+
+## Mandatory freshness review on every new request/session
+Follow docs/SESSION-START.md before planning/editing. Re-read actual relevant code and safety records; inspect status, HEAD/branch, latest remote changes and PR/check state. Preserve concurrent/uncommitted work. Prior chat context is not proof of current repository state. Report revision/dirty state and changed assumptions; check remote again before publishing. Record a portable handover with per-platform evidence.

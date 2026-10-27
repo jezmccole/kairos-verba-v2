@@ -1033,6 +1033,20 @@
         "H015"
       ],
       "conclusion": "Documentation baseline only; all controls proposed; no clinical risk acceptance or application verification."
+    },
+    {
+      "id": "SR002",
+      "date": "2026-10-27",
+      "scope": "Pinned Handy application baseline, hosted Windows/Mac compilation and session freshness rules",
+      "hazard_ids": [
+        "H006",
+        "H007",
+        "H010",
+        "H011",
+        "H012",
+        "H014"
+      ],
+      "conclusion": "No runtime control implemented or accepted. Existing upstream remote/persistence behaviour remains prohibited for clinical use; hosted synthetic/source-only builds do not establish safety."
     }
   ]
 }

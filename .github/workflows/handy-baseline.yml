@@ -1,0 +1,88 @@
+name: Handy Windows and Mac baseline
+on:
+  push:
+    branches: [engineering/handy-baseline]
+  pull_request:
+    paths:
+      - apps/verba
+      - .github/workflows/handy-baseline.yml
+      - scripts/check_clinical_safety.py
+      - docs/safety/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          submodules: false
+      - run: python3 scripts/check_clinical_safety.py
+      - run: python3 scripts/test_clinical_safety_checker.py
+  compile:
+    needs: safety
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: windows-x64
+          - os: macos-26
+            label: macos-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Acquire exact application baseline
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: cjpais/Handy
+          ref: 7bfb2e2c934b798bcf6e3627653aed2439996f89
+          path: apps/verba
+          persist-credentials: false
+      - name: Verify source revision
+        shell: bash
+        run: |
+          test "$(git -C apps/verba rev-parse HEAD)" = "7bfb2e2c934b798bcf6e3627653aed2439996f89"
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: latest
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
+        with:
+          toolchain: stable
+      - name: Provision Windows Vulkan SDK on hosted runner
+        if: runner.os == 'Windows'
+        uses: humbletim/install-vulkan-sdk@30ba978f977e81b72d091fc8888feb1fb26f9aff
+        with:
+          version: 1.4.309.0
+          cache: false
+      - name: Provision Windows SPIRV headers on hosted runner
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          vcpkg install spirv-headers:x64-windows
+          if ($LASTEXITCODE -ne 0) { throw "SPIRV headers installation failed" }
+          $prefix = "$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows" -replace '\\','/'
+          Add-Content $env:GITHUB_ENV "CMAKE_PREFIX_PATH=$prefix"
+      - name: Record environment versions
+        working-directory: apps/verba
+        shell: bash
+        run: |
+          bun --version
+          rustc --version
+          cargo --version
+          cmake --version
+      - name: Install locked frontend dependencies on hosted runner
+        working-directory: apps/verba
+        run: bun install --frozen-lockfile
+      - name: Compile frontend
+        working-directory: apps/verba
+        run: bun run build
+      - name: Compile native application without running or packaging
+        working-directory: apps/verba/src-tauri
+        run: cargo build --locked
