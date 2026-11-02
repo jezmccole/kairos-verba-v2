@@ -1,5 +1,14 @@
-# Safety assessment for every change
-Use before design/implementation and update with results before merge. Applies to code, model/prompt, dependency, configuration, UI/UX, documentation and deployment changes.
+# Safety change assessment
+Every PR states `Safety impact: affected` or `Safety impact: none` with a specific rationale in its description (see `.github/PULL_REQUEST_TEMPLATE.md`; CI checks it).
+
+A full entry below is required, before design/implementation and updated with results before merge, when a change touches:
+- hazards, controls or evidence in the safety file, and clinical requirements or acceptance tests wherever maintained (including docs/PRD.md and docs/ACCEPTANCE-TESTS.md);
+- application code, models or prompts;
+- dependencies, configuration/settings or deployment;
+- clinical-facing UI/UX or information for safe use;
+- anything that bypasses, removes or weakens a control, including this process.
+
+Navigation, typo, status, handover and Git-housekeeping changes with no clinical effect need only the PR description's rationale. If unsure, write the full entry. Proportionate to the current pre-implementation phase; revisit before Verba application code is adopted or any clinical use.
 
 - Change ID/PR/commit and affected versions:
 - Safety impact: affected / none, with specific rationale:
@@ -41,3 +50,6 @@ Safety impact: none to clinical processing or controls. Restores a backed-up par
 
 ## SR006 — Mac review-before-insert spike reconciled, 2 November 2026
 Safety impact: none to clinical processing or control behaviour from this reconciliation. Brings the Mac's unpushed 27 October 2026 assessment of the review-before-insert spike into main. Full assessment: [CA-001](changes/CA-001-review-before-insert.md). The Mac recorded it as SR005; it is renumbered SR006 because main had already assigned SR005 to the Heidi comparator review, which keeps its ID. C016 gains an implementation reference to the unadopted spike (`apps/verba` commit `b9bf152d`, preserved as a patch on branch `backup/mac-2026-11-02-handy-baseline`) and stays proposed. The `apps/verba` submodule pointer stays pinned at `7bfb2e2c`; the spike source is not merged. R18/AT22, H016/C016, ADR-009 and the comparator additions R19–R23/AT23–AT27 are unchanged. No Exxx evidence, scores, top-three ordering, DCB0129 safety case or DCB0160 mirror change. AT22 not run, Windows not compiled, EHR targets untested. Source-ownership decision and CSO review still required before adoption. No risk accepted.
+
+## Proportionate change assessment — 2 November 2026
+Safety impact: affected (process). Narrows when a full entry in this file is required; it does not change clinical processing, controls or scores. Every PR still states safety impact and rationale, via the existing PR template and CI check, with a template note marking the lighter path for housekeeping. Full entries remain required for the safety file, application code, models/prompts, dependencies, settings, deployment, clinical-facing UX and anything weakening a control. Doc-only housekeeping (navigation, typos, status, handover, Git repair) is recorded in the PR description only. Reason: at this pre-implementation, no-exposure phase, housekeeping entries were crowding this log and causing ID collisions without adding risk information. Residual risk: a safety-relevant change misclassified as housekeeping; mitigated by the concrete scope list, "if unsure, write the full entry", and human PR review. Structural checker and its CI gate unchanged. Approved in principle by the project owner (clinician) on 2 November 2026; not a CSO sign-off. Revisit before Verba application code is adopted or any clinical use.
