@@ -22,6 +22,7 @@ H001 altered meaning; H002 wrong-patient/field/session insertion; H003 incomplet
 | H013/C013 — Accessibility or mode feedback causes use error | Assess accessibility needs and usability in practice | Unassigned | Not assessed | Pending / not assessed | Not accepted / not acknowledged |
 | H014/C014 — Deployment, training or fallback is unsuitable | Own local workflow, training and downtime plan | Unassigned | Not assessed | Pending / not assessed | Not accepted / not acknowledged |
 | H015/C015 — Safety incident or retirement fails to trigger action | Report incidents locally; remove runtime data/access on retirement | Unassigned | Not assessed | Pending / not assessed | Not accepted / not acknowledged |
+| H016/C016 — Baseline application auto-paste skips default clinician review | Confirm the shipped build defaults to insertion review; current default, revisable via change-assessment (ADR-009) | Unassigned | Not assessed | Pending / not assessed | Not accepted / not acknowledged |
 
 For each completed row record local scenario and harm, baseline controls, exposure/rationale/confidence, scoring method/revision, control implementation/effectiveness evidence, additional Lxxx hazards, clinical reviewer/date, CSO review and organisational decision.
 Local additions: no entries yet; not evidence of absence of local hazards.

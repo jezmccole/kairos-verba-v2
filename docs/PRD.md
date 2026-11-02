@@ -20,6 +20,7 @@ Provide dependable on-device dictation for clinical work while preserving Handy'
 | R14 | Configurable initial capitalisation, including mid-sentence continuation | Additional observation |
 | R15 | No clinical data leaves the device; no silent cloud fallback | 21 |
 | R16 | Source comparison precedes stack selection and implementation | 1,3,23 |
+| R18 | Default behaviour, not a hard gate: explicit confirmation before every insertion, independent of flagged suggestions, overriding baseline auto-paste. Experience-based, not yet evidenced against this implementation; revisit via ordinary change-assessment as evidence accumulates | Additional observation — Verba v1 practice |
 
 ## Output contracts
 A preserves recognised words with optional explicit user-selected deterministic formatting. B improves punctuation, grammar and hesitations without adding facts. C produces readable clinical prose without altering meaning. D places supplied content into clinical headings and omits unprovided facts. These are proposed testable contracts for the agreed levels.
@@ -27,7 +28,7 @@ Keep raw recognition immutable during the active workflow; display transformatio
 
 ## Interaction and failure behaviour
 Ready means microphone available, not audio retained. Recording and processing must be unmistakable. Device loss stops capture and produces a visible error; never silently switch devices during capture.
-Profiles must show the active output level. Immediate paste cannot bypass pending clinical suggestions; route those cases to review. Unsupported model capability must be explained with a safe basic-dictation path.
+Profiles must show the active output level. Every dictation enters review before paste by default; this holds whether or not the safety reviewer flagged suggestions, overriding any baseline application default that pastes automatically (R18). This is an experience-based default, not a hard gate like the on-device-processing contract (ADR-007): revisit it through ordinary change-assessment as implementation evidence accumulates, not as a special exception. Unsupported model capability must be explained with a safe basic-dictation path.
 No accuracy, latency, memory or hardware promises yet: measure synthetic benchmarks on approved hardware, set budgets before release and publish results per platform.
 
 ## Confirmed implementation direction — 27 October 2026

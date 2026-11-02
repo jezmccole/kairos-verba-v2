@@ -19,7 +19,7 @@ The user supplies clinical scenario expertise: foreseeable use, potential patien
 Clinical contribution is not automatically formal CSO appointment or organisational risk acceptance. The responsible organisation must identify competent personnel and approval authority; agents must not assume those roles or fabricate signatures.
 
 ## Current priority
-H001 altered clinical meaning; H002 wrong-patient/field/session insertion; H003 incomplete/lost dictation. Their order is provisional triage, not a calculated risk ranking. All 15 hazards remain open, controls proposed and initial/residual scores not assessed.
+H001 altered clinical meaning; H002 wrong-patient/field/session insertion; H003 incomplete/lost dictation. Their order is provisional triage, not a calculated risk ranking. All 16 hazards remain open, controls proposed and initial/residual scores not assessed.
 The register is a living log of all hazards identified so far, not a claim that every possible hazard is known.
 
 ## Engineering check

@@ -43,3 +43,6 @@ Clinical transcription and processing must remain entirely on-device. User-initi
 ## Clinical safety throughout development
 [Clinical risk management file](docs/safety/README.md): DCB0129 plan, [top three hazards](docs/safety/TOP-THREE-HAZARDS.md), full hazard/control register, [risk matrix and clinical interviews](docs/safety/RISK-MATRIX.md), safety case and incident process, plus mirrored DCB0160 deployment templates. Current status: draft, unassessed risks and proposed controls; no clinical release approval.
 AGENTS.md, CLAUDE.md, Cursor rules and the PR template make safety impact assessment part of every change. The safety-traceability check validates structure only and must remain in future build pipelines.
+
+## Application baseline and session freshness
+The pinned Handy application build target is [apps/verba](apps/verba). See [baseline scope/status](docs/BASELINE.md), [platform parity](docs/PARITY.md), and the mandatory [session-start review](docs/SESSION-START.md). No clinical use is authorised by successful compilation.

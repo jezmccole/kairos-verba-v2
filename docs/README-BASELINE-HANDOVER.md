@@ -1,0 +1,2 @@
+# Baseline handover — 27 October 2026
+Work branch: engineering/handy-baseline, based on engineering/source-readiness. Read current HEAD and PR/check state rather than relying on this dated note. Local Windows source clone apps/verba is at pinned Handy SHA; parent project remains unsynchronised. No local application builds/installations performed. Hosted compilation outcomes must be checked live and recorded in PARITY.md before declaring completion. Clinical controls remain proposed and unverified.
