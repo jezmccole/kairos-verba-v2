@@ -2,7 +2,7 @@
 Every PR states `Safety impact: affected` or `Safety impact: none` with a specific rationale in its description (see `.github/PULL_REQUEST_TEMPLATE.md`; CI checks it).
 
 A full entry below is required, before design/implementation and updated with results before merge, when a change touches:
-- hazards, controls, requirements, acceptance tests or evidence in the safety file;
+- hazards, controls or evidence in the safety file, and clinical requirements or acceptance tests wherever maintained (including docs/PRD.md and docs/ACCEPTANCE-TESTS.md);
 - application code, models or prompts;
 - dependencies, configuration/settings or deployment;
 - clinical-facing UI/UX or information for safe use;
