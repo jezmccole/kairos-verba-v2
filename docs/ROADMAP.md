@@ -11,14 +11,14 @@ No dates or completed implementation milestones are implied.
 | 5 UX and readiness | Profiles, preview/paste, Bluetooth modes, MicLens-inspired themes and accessibility | Capture/target/focus/parity suite passes |
 | 6 Deployment readiness | Approved packaging, installer/update review, documentation, organisational reviews | Signed-off release evidence and approved deployment route |
 
-Current: Stage 1 intake begun. Six historical source documents recovered from existing Verba and initially reconciled; exact original upload versions remain unverified. Handy and Verba revisions pinned and selected source files assessed. Full source comparison, MicLens discovery and application baseline selection remain open. No model experiments, installs or builds performed.
-Stage 1 is read-only until integration is justified. Execution on this NHS machine is a separate approval boundary. Use approved MacBook environment if required; cross-platform support remains a product goal.
+Current, 2 November 2026: preparation PRs #1–#3 are merged into main. Handy is selected and pinned at apps/verba; Verba v1 and a selected MicLens snapshot are retained as references. The recovered historical documents are initially reconciled; identity with original uploads remains unverified. Historical hosted Windows/Mac compilation is recorded in BASELINE.md; no clinical runtime/evaluation evidence is implied. Detailed feature comparison, source ownership/update strategy, privacy hardening and approved feasibility evaluation remain open. See PROJECT-STATUS.md and ENGINEERING-READINESS.md for the single current pathway.
+The foundation decision is settled; source/feature assessment and safe integration continue. Execution on this NHS machine is a separate approval boundary. Use approved MacBook environment if required; cross-platform support remains a product goal.
 
 ## Ongoing documentation
 Update requirement/test traceability with every feature. Record architectural choices in DECISIONS.md, changes in CHANGELOG.md, source revisions/licences in SOURCES.md and new hazards with controls in the safety plan.
 
 ## Comparator amendment and staged gates — 2 November 2026
-The existing Handy foundation decision remains authoritative; older Stage 1 wording about choosing a foundation is historical status, not a reopened decision.
+The Handy foundation decision remains authoritative; comparator evaluation is part of the same delivery pathway.
 
 | Stage | Additional deliverable | Exit evidence |
 |---|---|---|

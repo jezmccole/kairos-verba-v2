@@ -1,4 +1,6 @@
 # Workspace verification
+
+Current navigation, 2 November 2026: PRs #1–#3 are merged into `main`. Use [PROJECT-STATUS.md](PROJECT-STATUS.md) and the main branch for ongoing work. Branch-specific instructions and initial intake statements below are dated history, not a competing current plan. The NHS Windows parent folder remains an unsynchronised working folder; preserve its local files.
 Verified 27 October 2026.
 
 ## GitHub
