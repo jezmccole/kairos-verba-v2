@@ -29,6 +29,8 @@ Historical docs/reference/local-clinical-dictation files preserve original sourc
 ## Working practice and machine status
 Begin new work from current main on an approved, tracked checkout. Use small temporary branches and PRs, then merge completed agreed work back to main; do not retain long-lived preparation branches as competing baselines. Read SESSION-START.md before changes and preserve concurrent work.
 
-The NHS Windows UNC parent workspace is still an unborn/untracked local repository, not a mirror of main. Publishing through the GitHub connector did not repair it. Preserve and compare its files before separately establishing a clean tracked checkout; do not reset or overwrite them. No clinical runtime data belongs on the share.
+The NHS Windows parent checkout was repaired on 2 November 2026: main tracks origin/main, the parent working tree is clean at the verified shared baseline, and pulls are configured fast-forward-only. Original parent files and Git metadata are preserved in a sibling Local-Git-repair-2026-11-02 backup outside the checkout. The existing apps/verba checkout is clean at its pinned revision; optional upstream/handy and reference/verba-v1 references are registered but not downloaded. No clinical runtime data belongs on the share.
+
+The Mac is the primary development machine; Windows is secondary and GitHub is authoritative. Unpushed older Mac work may still arrive and remains important: preserve original branches/commits and reconcile intent against main, rather than discarding it based on age. See CONTRIBUTING.md for the handoff procedure.
 
 Automatic clinical-safety structural checks remain enabled. Application compilation is manual-only; no application build, installation, model download, release or deployment is requested by this consolidation. Historical hosted compilation is evidence of compilation only. Comparator and clinical runtime tests remain unrun.

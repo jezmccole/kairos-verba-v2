@@ -1,4 +1,4 @@
-# Baseline handover — 27 October 2026
+# Baseline handover â€” 27 October 2026
 
-Current navigation, 2 November 2026: PRs #1–#3 are merged into `main`. Use [PROJECT-STATUS.md](PROJECT-STATUS.md) and the main branch for ongoing work. Branch-specific instructions and initial intake statements below are dated history, not a competing current plan. The NHS Windows parent folder remains an unsynchronised working folder; preserve its local files.
+Current navigation, 2 November 2026: PRs #1â€“#3 are merged into `main`. Use [PROJECT-STATUS.md](PROJECT-STATUS.md) and the main branch for ongoing work. Branch-specific instructions and initial intake statements below are dated history, not a competing current plan. The NHS Windows parent checkout was subsequently repaired on 2 November 2026; see WORKSPACE-VERIFICATION.md. Preserve future local edits and any unpushed Mac work.
 Work branch: engineering/handy-baseline, based on engineering/source-readiness. Read current HEAD and PR/check state rather than relying on this dated note. Local Windows source clone apps/verba is at pinned Handy SHA; parent project remains unsynchronised. No local application builds/installations performed. Hosted compilation outcomes must be checked live and recorded in PARITY.md before declaring completion. Clinical controls remain proposed and unverified.
