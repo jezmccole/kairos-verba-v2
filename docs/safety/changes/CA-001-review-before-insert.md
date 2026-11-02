@@ -1,7 +1,7 @@
 # CA-001 — Review before insert (spike)
 Filled from [CHANGE-ASSESSMENT.md](../CHANGE-ASSESSMENT.md). Register entry: SR006 (recorded on the Mac as SR005; renumbered on 2 November 2026 because main had already assigned SR005 to the Heidi comparator review). Draft engineering assessment, not a clinical sign-off.
 
-- Change ID/PR/commit and affected versions: Handy commit `b9bf152d` on local branch `verba/review-before-insert` inside `apps/verba`, based on pinned `7bfb2e2c`. **Spike only.** The parent submodule pointer is unchanged, the branch is unpushed (Handy upstream remote; preserved as a patch on parent branch `backup/mac-2026-11-02-handy-baseline`), and no build is released. Adoption waits on the source-ownership decision (fork or import, BASELINE.md "Next implementation").
+- Change ID/PR/commit and affected versions: Handy commit `b9bf152d` on local branch `verba/review-before-insert` inside `apps/verba`, based on pinned `7bfb2e2c`. **Spike only.** The parent submodule pointer is unchanged, the branch is unpushed (Handy upstream remote; preserved as a patch on parent branch `archive/verba-v2-review-before-insert-spike`), and no build is released. Adoption waits on the source-ownership decision (fork or import, BASELINE.md "Next implementation").
 - Safety impact: affected. This changes insertion behaviour, the last step before text reaches a patient record.
 - Hazard IDs: H016 (primary). It also touches H002 (wrong-target insertion) and H003 (lost dictation). No new hazard IDs proposed; see "possible new hazards" below.
 - Patient scenarios, causal paths and changed assumptions:
