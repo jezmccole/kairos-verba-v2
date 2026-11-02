@@ -23,3 +23,10 @@ List transferred controls, deploying organisation/recipient, acknowledgement, in
 
 ## Formal review
 CSO approval/name/date/version: pending. Accountable release authority/name/date: pending. Decision: not authorised. Evidence index and review record: pending.
+
+## SR005 comparator safety traceability — 2 November 2026
+R19–R23 and AT23–AT27 are defined in [the evaluation plan](../EVALUATION-PLAN.md). H001/C001 and H004/C004 require critical meaning and vocabulary checks (AT24/AT25); H003/C003 completeness and H005/C005 mode/over-trust checks (AT25/AT26); H006/C006 and H007/C007 synthetic-only comparator isolation and no-egress/no-retention checks (AT23/AT27 plus AT01/AT02/AT16/AT19); H010/C010 frozen model/configuration and per-platform measurement (AT23/AT27). H002/C002 insertion safeguards remain required.
+
+Zero unresolved critical semantic failures, invented facts or unconfirmed meaningful insertion is the finite-suite progression gate. Readability, WER and comparator performance cannot outweigh this gate. Critical raw ASR errors must be scored against independent reference audio, even if transformations preserve raw words. Detectors do not prove equivalence; clinician review remains necessary.
+
+All controls remain proposed, risks unassessed and evidence pending. No Exxx implementation/effectiveness evidence or release approval follows from this amendment. Top-three priorities H001/H002/H003 are unchanged provisionally, without new clinical risk scores. See CHANGE-ASSESSMENT.md, SR005, for scenarios and limitations.

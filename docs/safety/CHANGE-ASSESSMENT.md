@@ -16,3 +16,19 @@ Use before design/implementation and update with results before merge. Applies t
 - Named owner and next review:
 
 No-impact claims require human review, not a checkbox alone. Changes that bypass, remove or weaken controls require explicit clinical/safety assessment. Agents may propose scores, never invent clinical judgements or sign-offs.
+
+## SR005 — Heidi comparator documentation amendment, 2 November 2026
+Safety impact: affected. Documentation defines proposed safeguards and evaluation, not implementation or risk acceptance.
+
+- Scope: R19–R23, current PRD/TDD architecture/roadmap, AT23–AT27 and evaluation protocol; historical reference pack unchanged. Local main has no commit; files reported untracked. Remote engineering/handy-baseline reviewed at fadcf22225062d8d0aeaf15fee74ac3b871dfc57; existing draft PRs #1/#2 preserved. Check-runs access returned 403; no hosted-check success inferred. Publication uses a separate comparator branch and PR based on that reviewed revision.
+- Hazards/controls: H001/C001 meaning changes; H003/C003 omissions; H004/C004 vocabulary substitutions; H005/C005 polished-output over-trust; H006/C006 external disclosure; H007/C007 retention; H010/C010 model/environment mismatch. H002/C002 target/session checks remain mandatory.
+- Scenarios: contextual vocabulary replaces a sound-alike medicine; structured prose invents a normal examination; a benchmark recording identifies a person; output looks fluent despite lost negation. Proposed controls are conservative suggestions, immutable raw output, critical relation review, non-identifiable synthetic recordings and independent reference scoring.
+- New control risks: false negatives/alert fatigue, benchmark leakage, unrepresentative synthetic voices and automation bias. Mitigate through blinded scoring, held-out scripts, false-alert reporting, explicit limitations and clinician review; effectiveness pending.
+- Verification: AT23–AT27 planned; existing AT01–AT21 retained. Structural checks recorded in COMPARATOR-HANDOVER.md; no application test or Exxx control-effectiveness evidence asserted.
+- Initial/residual S/L, exposure, likelihood and severity rationale remain unassessed; clinical interview and CSO review pending. No hazard closed, control promoted or residual score reduced.
+- Top three reviewed and unchanged provisionally: H001/H002/H003 remain broad serious-harm paths; no new empirical evidence justifies re-ranking. Formal clinical assessment still required.
+- DCB0129 full log, canonical register, top three and safety case updated together; DCB0160 mirror transfers protocol/configuration limits and local validation. Training must distinguish readability from fidelity and confirm final meaning/patient/field; no new deployment route or change to incident/rollback procedures.
+- Owner role: clinical reviewer with pipeline/security/model engineers; named assignment pending. Next review: before evaluation execution and after model/profile/dictionary changes. No approvals invented.
+
+## Relationship to existing decisions
+These are current evaluation and progression criteria, revisable through ordinary safety change assessment as evidence accumulates (ADR-009). ADR-007's on-device clinical-processing boundary remains non-negotiable. Existing R18/AT22 and H016/C016 retain explicit confirmation before every insertion, including clean output with no flagged suggestion; the comparator work does not re-enable immediate paste.

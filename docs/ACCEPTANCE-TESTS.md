@@ -31,3 +31,14 @@ Include medication-name confusions, decimal doses, units, frequency, negation, u
 
 ## Release gate
 All critical privacy and clinical-meaning cases must pass, with no unresolved silent high-risk transformation or egress defect. Record engine/model revision, fixture version, platform, hardware, result and reviewer. Set measurable latency/memory/accuracy targets after baseline assessment and before implementation sign-off. Human clinical review remains necessary; a passing suite does not prove all outputs safe.
+
+## Comparator and semantic safety additions
+Use the paired corpus, prospective budgets and semantic gates in [EVALUATION-PLAN.md](EVALUATION-PLAN.md). These tests are specified, not executed.
+
+| Test | Requirements | Scenario and pass criterion |
+|---|---|---|
+| AT23 | R19 | Freeze baseline/candidate/Heidi configurations and identical synthetic recordings; report paired metrics, uncertainty, failures and unavailable arms. No superiority claim without prospectively defined endpoints and complete comparable evidence. |
+| AT24 | R20,R07–R10 | Toggle approved vocabulary categories/profile across sound-alike medicines, conflicting dictionary entries and ambiguous abbreviations; hints do not authorise replacements, no chaining/automatic learning, ambiguity remains reviewable and disabled categories stop influencing suggestions. |
+| AT25 | R21,R03,R10 | Annotated negation, certainty, medicine/dose/unit/route/frequency, allergy, chronology, laterality and subject cases: zero unresolved critical semantic failures, no fabricated facts or unconfirmed meaningful insertion. Test undetected raw ASR errors against reference, stale acceptance and incomplete output; detector heuristics alone are insufficient. |
+| AT26 | R22,R03,R05 | A preserves recognition, B lightly cleans, C/D require explicit selection and add no facts; show active mode and capability limits. Switching/regenerating invalidates acceptance; unsafe output cannot bypass review via immediate paste. |
+| AT27 | R23,R15 | Measure cold/warm median/p95 end-of-speech latency, correction effort, RAM/VRAM and failures per approved platform. Meet prospectively approved budgets and existing offline/no-egress/no-retention gates; blank budgets or unrun cells remain pending. |

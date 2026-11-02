@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "0.1-draft",
-  "updated_on": "2026-10-27",
+  "revision": "0.2-draft",
+  "updated_on": "2026-11-02",
   "status": "Draft: not a completed safety assessment or release authorisation",
   "top_three": [
     "H001",
@@ -18,7 +18,8 @@
       "requirement_ids": [
         "R03",
         "R04",
-        "R10"
+        "R10",
+        "R21"
       ],
       "control_ids": [
         "C001"
@@ -28,7 +29,8 @@
         "AT04",
         "AT05",
         "AT06",
-        "AT21"
+        "AT21",
+        "AT25"
       ],
       "owner_role": "Clinical reviewer + pipeline engineer",
       "owner_name": null,
@@ -124,7 +126,8 @@
       "requirement_ids": [
         "R02",
         "R11",
-        "R13"
+        "R13",
+        "R21"
       ],
       "control_ids": [
         "C003"
@@ -133,7 +136,8 @@
         "AT10",
         "AT13",
         "AT17",
-        "AT20"
+        "AT20",
+        "AT25"
       ],
       "owner_role": "Audio engineer + clinical reviewer",
       "owner_name": null,
@@ -179,7 +183,8 @@
         "R07",
         "R08",
         "R09",
-        "R10"
+        "R10",
+        "R20"
       ],
       "control_ids": [
         "C004"
@@ -187,7 +192,8 @@
       "test_ids": [
         "AT08",
         "AT09",
-        "AT03"
+        "AT03",
+        "AT24"
       ],
       "owner_role": "Vocabulary engineer",
       "owner_name": null,
@@ -232,7 +238,8 @@
       "requirement_ids": [
         "R03",
         "R05",
-        "R12"
+        "R12",
+        "R22"
       ],
       "control_ids": [
         "C005"
@@ -241,7 +248,8 @@
         "AT04",
         "AT05",
         "AT11",
-        "AT14"
+        "AT14",
+        "AT26"
       ],
       "owner_role": "UX engineer + clinical reviewer",
       "owner_name": null,
@@ -285,7 +293,9 @@
       "lifecycle": "Architecture; operation",
       "requirement_ids": [
         "R15",
-        "R09"
+        "R09",
+        "R19",
+        "R23"
       ],
       "control_ids": [
         "C006"
@@ -293,7 +303,9 @@
       "test_ids": [
         "AT01",
         "AT02",
-        "AT16"
+        "AT16",
+        "AT23",
+        "AT27"
       ],
       "owner_role": "Security engineer",
       "owner_name": null,
@@ -336,7 +348,9 @@
       "harm": "Disclosure or cross-patient reuse causes distress or unsafe care.",
       "lifecycle": "Storage; operation; disposal",
       "requirement_ids": [
-        "R15"
+        "R15",
+        "R19",
+        "R23"
       ],
       "control_ids": [
         "C007"
@@ -344,7 +358,9 @@
       "test_ids": [
         "AT16",
         "AT19",
-        "AT18"
+        "AT18",
+        "AT23",
+        "AT27"
       ],
       "owner_role": "Security engineer + deployment lead",
       "owner_name": null,
@@ -492,7 +508,9 @@
       "requirement_ids": [
         "R01",
         "R02",
-        "R13"
+        "R13",
+        "R19",
+        "R23"
       ],
       "control_ids": [
         "C010"
@@ -500,7 +518,9 @@
       "test_ids": [
         "AT13",
         "AT15",
-        "AT20"
+        "AT20",
+        "AT23",
+        "AT27"
       ],
       "owner_role": "Model engineer + clinical reviewer",
       "owner_name": null,
@@ -1131,6 +1151,23 @@
         "H007"
       ],
       "conclusion": "No clinical control relied on automatic compiles. Hosted compile evidence from 27 October 2026 remains historical only. Windows compilation has no current automatic route; Parallels VM or Mac cross-compile to be decided when needed. No risk accepted."
+    },
+    {
+      "id": "SR005",
+      "date": "2026-11-02",
+      "scope": "Heidi comparator requirements R19-R23 and AT23-AT27; preserves existing R18/AT22, H016/C016, SR003/SR004 and ADR-009. See CHANGE-ASSESSMENT.md.",
+      "hazard_ids": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "H010",
+        "H016"
+      ],
+      "conclusion": "Documentation only; no application tests or effectiveness evidence; controls proposed and risks unassessed. Local privacy remains mandatory; other criteria revisable through ordinary safety change assessment."
     }
   ]
 }

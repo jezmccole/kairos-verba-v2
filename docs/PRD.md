@@ -38,3 +38,19 @@ All clinical transcription and processing remains on-device without exception. P
 ## Lifecycle clinical safety requirement R17
 DCB0129 clinical risk management is part of design, implementation, verification, release, monitoring, maintenance and retirement. Maintain top-three priorities, full technical hazard/control log, proposed severity × likelihood matrix, clinical scenario interviews, control evidence and safety-case/report records in [the safety file](safety/README.md).
 Every change references hazards, controls and mitigations or a reasoned no-impact assessment. Maintain mirrored DCB0160 commissioner/deployer templates and transferred-control traceability. No application approval or residual-risk acceptance is implied by documents or passing automated checks.
+
+## Heidi Dictate comparator amendment — 2 November 2026
+Comparator behaviour and evidence limits are recorded in [the evaluation plan](EVALUATION-PLAN.md). Heidi is an external benchmark, not a dependency or an alternative clinical processing route.
+
+| ID | Priority | Requirement and acceptance |
+|---|---|---|
+| R19 | P1 | Compare frozen local baseline, local candidate and Heidi Dictate on identical non-identifiable synthetic recordings; use paired objective metrics, failure reporting and the predeclared gates in EVALUATION-PLAN.md (AT23). |
+| R20 | P1 | Select vocabulary contextually using manually selected profiles and enabled, versioned BNF/SNOMED/user categories. Recognition hints are distinct from replacement authority. Ambiguous or conflicting matches remain suggestions; no indiscriminate fuzzy substitution, replacement chaining or automatic learning (AT24). |
+| R21 | P1 | Preserve medication identity, dose, unit, route, frequency, negation, temporality, laterality, subject, allergy and clinical certainty at every output level. No missing facts may be generated. Preserve raw recognition, show meaningful edits and block unconfirmed changes or unsafe partial output from insertion (AT25). |
+| R22 | P2 | Make A verbatim, B lightly cleaned, C clinical prose and D explicitly requested structured output visible and configurable. C/D require explicit selection; unsupported modes fail visibly to offered basic dictation, never silently change mode (AT26). |
+| R23 | P2 | Verify end-of-speech latency, correction effort, memory, offline operation and absence of clinical egress per platform/configuration. Freeze performance budgets before candidate testing; privacy and semantic gates cannot be traded for speed or readability (AT27). |
+
+These extend R03/R07–R10/R13/R15/R17 without introducing an ambient scribe, autonomous diagnosis, cloud fallback or surrounding-EHR-text access. BNF/SNOMED use requires provenance, applicable licence and version checks; availability is not assumed. Context means approved local profile/vocabulary and the active utterance, not inspection of another application. No claim of superiority is made before testing.
+
+## Relationship to existing decisions
+These are current evaluation and progression criteria, revisable through ordinary safety change assessment as evidence accumulates (ADR-009). ADR-007's on-device clinical-processing boundary remains non-negotiable. Existing R18/AT22 and H016/C016 retain explicit confirmation before every insertion, including clean output with no flagged suggestion; the comparator work does not re-enable immediate paste.
