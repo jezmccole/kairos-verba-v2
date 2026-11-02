@@ -11,6 +11,7 @@ State whether clinical data flows, retention, correction, or insertion behaviour
 List material limitations and follow-ups.
 
 ## Clinical safety assessment
+<!-- CI requires "Safety impact: affected" or "Safety impact: none" exactly, and a "Rationale:" line. Doc-only housekeeping (navigation, typos, status, handover, Git repair) with no clinical effect may stop after Rationale and Safety documents. Changes in the scope at the top of docs/safety/CHANGE-ASSESSMENT.md complete every line. -->
 Safety impact: affected / none
 Rationale: explain concrete effect on patient harm, controls and workflows.
 Hazards: Hxxx IDs (or none with justification).

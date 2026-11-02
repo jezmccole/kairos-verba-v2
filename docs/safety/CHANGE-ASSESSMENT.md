@@ -1,5 +1,14 @@
-# Safety assessment for every change
-Use before design/implementation and update with results before merge. Applies to code, model/prompt, dependency, configuration, UI/UX, documentation and deployment changes.
+# Safety change assessment
+Every PR states `Safety impact: affected` or `Safety impact: none` with a specific rationale in its description (see `.github/PULL_REQUEST_TEMPLATE.md`; CI checks it).
+
+A full entry below is required, before design/implementation and updated with results before merge, when a change touches:
+- hazards, controls, requirements, acceptance tests or evidence in the safety file;
+- application code, models or prompts;
+- dependencies, configuration/settings or deployment;
+- clinical-facing UI/UX or information for safe use;
+- anything that bypasses, removes or weakens a control, including this process.
+
+Navigation, typo, status, handover and Git-housekeeping changes with no clinical effect need only the PR description's rationale. If unsure, write the full entry. Proportionate to the current pre-implementation phase; revisit before Verba application code is adopted or any clinical use.
 
 - Change ID/PR/commit and affected versions:
 - Safety impact: affected / none, with specific rationale:
@@ -38,3 +47,6 @@ Safety impact: none to clinical processing or control behaviour. Merges the alre
 
 ## Local Git repair and cross-device continuity — 2 November 2026
 Safety impact: none to clinical processing or controls. Restores a backed-up parent checkout to the reviewed GitHub baseline, establishes main tracking/fast-forward-only pulls, and records preservation of late unpushed Mac work. Existing apps/verba source unchanged; optional reference submodules not downloaded. No runtime/model/prompt/retention/insertion behaviour changed. H001–H016/C001–C016, scores, Exxx evidence, top-three ordering, DCB0129 safety case and DCB0160 transferred controls unchanged. No clinical execution, build or installation; Mac state remains unverified. Documentation/process review does not imply control effectiveness or risk acceptance.
+
+## Proportionate change assessment — 2 November 2026
+Safety impact: affected (process). Narrows when a full entry in this file is required; it does not change clinical processing, controls or scores. Every PR still states safety impact and rationale, via the existing PR template and CI check, with a template note marking the lighter path for housekeeping. Full entries remain required for the safety file, application code, models/prompts, dependencies, settings, deployment, clinical-facing UX and anything weakening a control. Doc-only housekeeping (navigation, typos, status, handover, Git repair) is recorded in the PR description only. Reason: at this pre-implementation, no-exposure phase, housekeeping entries were crowding this log and causing ID collisions without adding risk information. Residual risk: a safety-relevant change misclassified as housekeeping; mitigated by the concrete scope list, "if unsure, write the full entry", and human PR review. Structural checker and its CI gate unchanged. Approved in principle by the project owner (clinician) on 2 November 2026; not a CSO sign-off. Revisit before Verba application code is adopted or any clinical use.
