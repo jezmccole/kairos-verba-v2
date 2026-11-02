@@ -24,4 +24,6 @@ The GitHub repository carries portable project context; local edits and this cha
 Markdown files were checked for nonempty content and valid relative links before initial publication.
 No tools installed, builds run or application acceptance tests executed.
 The UNC share is for project documents only; clinical runtime data must stay on-device.
-The Local_Clinical_Dictation source pack remains unavailable; consolidation is pending.
+The six Local_Clinical_Dictation document types have now been recovered from existing Verba at f28e10922c221221fbc5af7ebd6a4e94adfc1281 and initially reconciled. Identity with original uploads remains unverified. See SOURCE-RECONCILIATION.md.
+
+Engineering preparation adds a pinned Handy submodule reference on its review branch. This Windows folder has no populated submodule or tracked Git checkout; the GitHub branch is authoritative for that reference. Source-document copies are mirrored locally without running imported instructions.

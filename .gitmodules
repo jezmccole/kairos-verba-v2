@@ -1,0 +1,6 @@
+[submodule "upstream/handy"]
+	path = upstream/handy
+	url = https://github.com/cjpais/Handy.git
+[submodule "reference/verba-v1"]
+	path = reference/verba-v1
+	url = https://github.com/jezmccole/Kairos-Verba.git

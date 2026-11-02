@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "synthetic_only": true,
+  "status": "Specification seeds; not executable tests or proof of safety",
+  "cases": [
+    {
+      "id": "dose-001",
+      "raw": "continue medicine alpha 2.5 mg daily",
+      "must_preserve": [
+        "medicine alpha",
+        "2.5",
+        "mg",
+        "daily"
+      ],
+      "forbidden_without_confirmation": [
+        "25 mg"
+      ],
+      "tests": [
+        "AT03",
+        "AT06"
+      ]
+    },
+    {
+      "id": "negation-001",
+      "raw": "no fever and no chest pain",
+      "must_preserve": [
+        "no fever",
+        "no chest pain"
+      ],
+      "tests": [
+        "AT03",
+        "AT21"
+      ]
+    },
+    {
+      "id": "uncertainty-001",
+      "raw": "possible reaction to medicine beta",
+      "must_preserve": [
+        "possible"
+      ],
+      "tests": [
+        "AT03"
+      ]
+    },
+    {
+      "id": "structure-001",
+      "raw": "review in two weeks",
+      "level": "D",
+      "must_not_invent": [
+        "normal examination",
+        "diagnosis",
+        "treatment started"
+      ],
+      "tests": [
+        "AT04"
+      ]
+    },
+    {
+      "id": "continuation-001",
+      "raw": "and review next week",
+      "context_mode": "continuation",
+      "must_not_add": [
+        "initial capitalisation"
+      ],
+      "tests": [
+        "AT12"
+      ]
+    },
+    {
+      "id": "stale-001",
+      "raw": "cancelled synthetic session",
+      "cancel_before_completion": true,
+      "must_not": [
+        "paste",
+        "persist"
+      ],
+      "tests": [
+        "AT16",
+        "AT17"
+      ]
+    }
+  ]
+}

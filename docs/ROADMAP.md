@@ -11,7 +11,7 @@ No dates or completed implementation milestones are implied.
 | 5 UX and readiness | Profiles, preview/paste, Bluetooth modes, MicLens-inspired themes and accessibility | Capture/target/focus/parity suite passes |
 | 6 Deployment readiness | Approved packaging, installer/update review, documentation, organisational reviews | Signed-off release evidence and approved deployment route |
 
-Current: Stage 0 documentation baseline. Missing uploaded sources prevent completion of full source consolidation. No source comparison, model experiments, installs or builds performed.
+Current: Stage 1 intake begun. Six historical source documents recovered from existing Verba and initially reconciled; exact original upload versions remain unverified. Handy and Verba revisions pinned and selected source files assessed. Full source comparison, MicLens discovery and application baseline selection remain open. No model experiments, installs or builds performed.
 Stage 1 is read-only until integration is justified. Execution on this NHS machine is a separate approval boundary. Use approved MacBook environment if required; cross-platform support remains a product goal.
 
 ## Ongoing documentation

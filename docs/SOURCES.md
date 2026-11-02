@@ -1,4 +1,6 @@
 # Source register
+
+Update 27 October 2026: the six historical document types below have now been recovered from existing Verba source. The table records the initial intake state; see [reconciliation](SOURCE-RECONCILIATION.md), [preserved pack](reference/local-clinical-dictation/PROVENANCE.md) and [initial comparison](INITIAL-SOURCE-ASSESSMENT.md) for current evidence. Exact original upload versions remain unverified.
 Recorded 27 October 2026.
 
 | Source | Evidence available | Use and limitation |
@@ -19,4 +21,4 @@ Recorded 27 October 2026.
 Obtain the missing original files through permitted access. Preserve filenames, versions and hashes in this register; extract requirements into a traceability table linking source sections, requirement IDs, decisions and acceptance tests. Record conflicts without silently overriding user decisions. Current user instructions take precedence; otherwise resolve conflicts explicitly before implementation.
 Do not import patient information, credentials, clinical recordings or identifiable transcripts into this repository or connected services.
 
-The documents here are a usable baseline from the complete interview answers. They are not a substitute for the unavailable uploaded documents, and full source consolidation remains unfinished.
+The documents here are a usable baseline from the complete interview answers. They are not a substitute for the unavailable uploaded documents, and full source consolidation remains unfinished; source-pack recovery and initial reconciliation are now recorded in the linked update.

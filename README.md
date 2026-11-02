@@ -9,6 +9,14 @@ Workspace: `\\sh-gleadless\users\jezmccole\Documents\ChatGPT\🙊 Kairos Verba _
 This is a UNC network-share workspace on the user's Windows environment, not device-local clinical storage. No clinical data may be stored here.
 Git status is recorded in [workspace verification](docs/WORKSPACE-VERIFICATION.md). Private GitHub repository: [jezmccole/kairos-verba-v2](https://github.com/jezmccole/kairos-verba-v2). Verified 27 October 2026. See [contribution guide](CONTRIBUTING.md) for Windows/Mac hand-offs.
 
+## Engineering preparation
+- [Initial source assessment](docs/INITIAL-SOURCE-ASSESSMENT.md)
+- [Recovered source pack and conflicts](docs/SOURCE-RECONCILIATION.md)
+- [Engineering work queue](docs/ENGINEERING-READINESS.md)
+- [Pinned Handy reference and Mac clone instructions](upstream/README.md)
+
+Handy is referenced as a pinned assessment submodule, not yet adopted as runnable Verba code. No dependencies or models have been installed.
+
 ## Read these documents
 - [Sources and limitations](docs/SOURCES.md)
 - [All 23 discovery decisions](docs/DISCOVERY-DECISIONS.md)
@@ -24,3 +32,14 @@ Git status is recorded in [workspace verification](docs/WORKSPACE-VERIFICATION.m
 ## Working rules
 Use synthetic examples only. Keep clinical audio, transcripts and clinical text on the device. Do not install tools, fetch executable dependencies, run builds, alter workstation policies or bypass NHS restrictions without approval. Documentation creation does not authorise execution or deployment.
 Compare source before selecting a stack or copying code. Preserve licences and attribution; project licensing is pending that assessment.
+
+## Confirmed foundation and privacy contract
+Handy is the chosen application foundation. Existing Verba and MicLens supply verified features, tests and design lessons to integrate into that base. The current pinned reference is not yet a runnable Verba application.
+Clinical transcription and processing must remain entirely on-device. User-initiated public practice-website lookups are permitted for find-my-staff-spellings, with review before dictionary import and no clinical content in requests. See [current decisions](docs/DECISIONS.md), ADR-006 and ADR-007.
+
+## Reference code material
+[Verba v1 and MicLens references](reference/README.md) are included on the engineering review branch: Verba is a private pinned submodule, and MicLens is a hash-identified local source snapshot. Handy remains the chosen application base. Reference code is not automatically incorporated into the running application.
+
+## Clinical safety throughout development
+[Clinical risk management file](docs/safety/README.md): DCB0129 plan, [top three hazards](docs/safety/TOP-THREE-HAZARDS.md), full hazard/control register, [risk matrix and clinical interviews](docs/safety/RISK-MATRIX.md), safety case and incident process, plus mirrored DCB0160 deployment templates. Current status: draft, unassessed risks and proposed controls; no clinical release approval.
+AGENTS.md, CLAUDE.md, Cursor rules and the PR template make safety impact assessment part of every change. The safety-traceability check validates structure only and must remain in future build pipelines.

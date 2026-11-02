@@ -1,0 +1,21 @@
+name: Clinical safety traceability
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main, engineering/source-readiness]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  safety-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Validate traceability
+        run: python3 scripts/check_clinical_safety.py
+      - name: Check rejection of false assurance
+        run: python3 scripts/test_clinical_safety_checker.py
