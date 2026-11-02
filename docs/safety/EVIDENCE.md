@@ -7,3 +7,6 @@ Documentation structural checks verify traceability syntax only. They cannot val
 
 ## Structural-check execution — 27 October 2026
 Using the already-bundled Python runtime, the traceability checker passed and all seven checker tests passed (draft acceptance, duplicate IDs, unknown-as-zero, unsupported verification, unassessed acceptance, broken references and incorrect matrix result). No dependencies installed or application build run. These results verify the checker/document structure only; they are not control-effectiveness or clinical-risk evidence. No hazard was closed or residual score reduced.
+
+## Comparator protocol status — 2 November 2026
+SR005 adds a test specification only. AT23–AT27 are not run; no new Exxx evidence, verified controls or reduced risk scores. Benchmark records must distinguish vendor statements, architecture inference and actual observations. Structural validation is recorded separately in ../COMPARATOR-HANDOVER.md.

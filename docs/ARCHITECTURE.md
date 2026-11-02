@@ -25,3 +25,19 @@ Store settings and approved dictionaries locally; no raw text in diagnostics, cr
 ## Decisions deferred to comparison
 Framework/language, repository baseline, exact model runtimes, packaging, storage format, supported OS/hardware floors and dependency versions remain undecided.
 Native platform permissions and clipboard differences must be tested individually. No direct EHR integration or surrounding-text read is authorised by this design.
+
+## Technical design (TDD): comparator-driven pipeline requirements
+This maintained architecture is the current TDD; historical Local_Clinical_Dictation_TDD.md remains unchanged source material. See R19–R23 and [evaluation protocol](EVALUATION-PLAN.md).
+
+1. Snapshot the manually chosen profile, output level, enabled dictionary versions, local model hashes and rule/prompt versions for each job. All clinical context remains in volatile device-local workflow state.
+2. Apply bounded recognition hints only through a local ASR adapter whose capabilities are known. Keep ASR raw recognition immutable; a hint can still introduce an error and must be evaluated against the recording/reference, not just against downstream text.
+3. Rank vocabulary suggestions using local utterance context, selected specialty and enabled categories. Keep approved spellings separate from explicit replacement rules. Conflicting candidates, unfamiliar abbreviations and sound-alike medicines require review; absence of confidence is not permission to replace. Retain original span, candidate, source/version and reason during review. No automatic dictionary learning.
+4. Run deterministic formatting, then optional local transformations for the explicitly selected mode. B changes presentation only; C/D cannot infer missing facts, diagnoses or normal findings. D omits unsupplied sections. No mode may silently resolve an ambiguous dose or expand an ambiguous abbreviation.
+5. Compare raw and proposed output for critical concepts and relations: medicine/dose/unit/route/frequency, allergy, negation scope, certainty, temporality, laterality and subject. Flag additions, deletions and changes. A rule/model score cannot prove semantic equivalence; original ASR errors require clinician review against intended speech.
+6. Keep unresolved changes in review. Bind acceptance to the exact output/profile/job revision; editing, switching mode or regenerating invalidates earlier acceptance. Cancel, timeout, stale results or missing completeness checks cannot paste partial/stale text. Preserve existing focus/target checks and clinician review of intended patient/encounter.
+7. Fail visibly and offer basic local dictation if optional inference is unavailable. Never invoke remote inference, send clinical context to public lookup, or persist clinical diagnostics. The evaluation harness is separate from production: synthetic fixtures only, no Heidi API/runtime dependency and no production comparator-upload feature.
+
+AT23–AT27 specify verification; H001/C001, H003/C003, H004/C004, H005/C005, H006/C006, H007/C007 and H010/C010 remain open/proposed. This is a design amendment, not an assertion of implemented controls.
+
+## Relationship to existing decisions
+These are current evaluation and progression criteria, revisable through ordinary safety change assessment as evidence accumulates (ADR-009). ADR-007's on-device clinical-processing boundary remains non-negotiable. Existing R18/AT22 and H016/C016 retain explicit confirmation before every insertion, including clean output with no flagged suggestion; the comparator work does not re-enable immediate paste.

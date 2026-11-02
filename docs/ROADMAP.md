@@ -16,3 +16,16 @@ Stage 1 is read-only until integration is justified. Execution on this NHS machi
 
 ## Ongoing documentation
 Update requirement/test traceability with every feature. Record architectural choices in DECISIONS.md, changes in CHANGELOG.md, source revisions/licences in SOURCES.md and new hazards with controls in the safety plan.
+
+## Comparator amendment and staged gates — 2 November 2026
+The existing Handy foundation decision remains authoritative; older Stage 1 wording about choosing a foundation is historical status, not a reopened decision.
+
+| Stage | Additional deliverable | Exit evidence |
+|---|---|---|
+| 2: P1 measurement | Freeze baseline/configuration, synthetic corpus, reference annotations, metric definitions, numerical performance budgets and comparison margins before tuning; document Heidi version/settings and evidence limits | Reviewed protocol and corpus manifest; no superiority claim; approved test environment |
+| 4: P1 clinical pipeline | Context-sensitive vocabulary and critical-meaning review gate (R20/R21) | AT24/AT25 and existing privacy/safety regressions; zero unresolved critical benchmark failures |
+| 4–5: P2 modes | Visible A–D contracts with explicit C/D selection and capability handling (R22) | AT26; clinician checks of additions/omissions and mode-switch acceptance invalidation |
+| 5: P2 measurement | Paired baseline/candidate/Heidi trial, per-platform performance/privacy evidence (R19/R23) | AT23/AT27; report errors, timeouts, tails, correction effort and unavailable comparator cells |
+| 6: release | Review semantic gates before speed/readability results; carry limitations to deployment pack | Required controls evidenced and clinical/organisational approvals; comparative win never substitutes for safety acceptance |
+
+No cloud functionality, automatic EHR-context collection, installation, model experiment or clinical deployment is authorised by these documentation changes. Evaluation remains pending; numerical speed/accuracy budgets require baseline measurement and prospective review.

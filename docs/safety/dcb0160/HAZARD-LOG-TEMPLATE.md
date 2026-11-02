@@ -26,3 +26,8 @@ H001 altered meaning; H002 wrong-patient/field/session insertion; H003 incomplet
 
 For each completed row record local scenario and harm, baseline controls, exposure/rationale/confidence, scoring method/revision, control implementation/effectiveness evidence, additional Lxxx hazards, clinical reviewer/date, CSO review and organisational decision.
 Local additions: no entries yet; not evidence of absence of local hazards.
+
+## SR005 comparator transfer — 2 November 2026
+Supplier register revision 0.2-draft; all risks remain unassessed/unaccepted. Retain H001/C001, H002/C002 and H003/C003 as provisional top three. Validate R19–R23/AT23–AT27 and [the evaluation protocol](../../EVALUATION-PLAN.md) against the local workflow, target applications, hardware, language and profiles. Carry H004/C004 vocabulary, H005/C005 over-trust, H006/C006 egress, H007/C007 retention and H010/C010 model/configuration limitations into local assessment.
+
+Only approved non-identifiable synthetic recordings may be used in an authorised Heidi test account/environment; no patient/clinician recordings or clinical content may be uploaded. External comparison is not a production processing exception. Confirm local-only Kairos operation and transferred semantic/insertion safeguards with evidence; independent clinician review and local risk acceptance remain required. Named local owner, acknowledgement, clinical review and acceptance: pending.
