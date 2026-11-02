@@ -2,7 +2,7 @@
 Updated 2 November 2026. The GitHub repository's main branch is the shared source of truth for agreed work. Preparation PRs [#1](https://github.com/jezmccole/kairos-verba-v2/pull/1), [#2](https://github.com/jezmccole/kairos-verba-v2/pull/2) and [#3](https://github.com/jezmccole/kairos-verba-v2/pull/3) are merged. Their branches and dated handovers are historical context, not separate product directions.
 
 ## Current decisions
-One application: Kairos Verba v2, using the selected pinned Handy foundation at apps/verba. Verba v1 and MicLens are sources for selective reuse; Heidi Dictate is an external evaluator, not a dependency. The upstream/handy submodule is a source reference, not a second desktop shell. Preserve provenance and licences; do not flatten third-party references into application code merely to tidy navigation.
+One application: Kairos Verba v2, using Handy source imported as project-owned code at apps/verba (ADR-010). Verba v1 and MicLens are sources for selective reuse; Heidi Dictate is an external evaluator, not a dependency. The upstream/handy submodule is a source reference, not a second desktop shell. Preserve provenance and licences; do not flatten third-party references into application code merely to tidy navigation.
 
 Clinical audio, text and prompts remain on-device (ADR-007). Current review/mode/evaluation defaults remain subject to ordinary evidence-led change assessment (ADR-009). Source preparation or a successful compile does not establish clinical safety.
 
@@ -29,7 +29,7 @@ Historical docs/reference/local-clinical-dictation files preserve original sourc
 ## Working practice and machine status
 Begin new work from current main on an approved, tracked checkout. Use small temporary branches and PRs, then merge completed agreed work back to main; do not retain long-lived preparation branches as competing baselines. Read SESSION-START.md before changes and preserve concurrent work.
 
-The NHS Windows parent checkout was repaired on 2 November 2026: main tracks origin/main, the parent working tree is clean at the verified shared baseline, and pulls are configured fast-forward-only. Original parent files and Git metadata are preserved in a sibling Local-Git-repair-2026-11-02 backup outside the checkout. The existing apps/verba checkout is clean at its pinned revision; optional upstream/handy and reference/verba-v1 references are registered but not downloaded. No clinical runtime data belongs on the share.
+The NHS Windows parent checkout was repaired on 2 November 2026: main tracks origin/main, the parent working tree is clean at the verified shared baseline, and pulls are configured fast-forward-only. Original parent files and Git metadata are preserved in a sibling Local-Git-repair-2026-11-02 backup outside the checkout. At that date its apps/verba submodule checkout was clean at the pinned revision. Since ADR-010, apps/verba is ordinary tracked source: before the next pull there, move that folder aside (for example to ..\apps-verba-pre-import) so git can write the imported files. That's a file move only; no build, install or run; optional upstream/handy and reference/verba-v1 references are registered but not downloaded. No clinical runtime data belongs on the share.
 
 The Mac is the primary development machine; Windows is secondary and GitHub is authoritative. Unpushed older Mac work may still arrive and remains important: preserve original branches/commits and reconcile intent against main, rather than discarding it based on age. See CONTRIBUTING.md for the handoff procedure.
 

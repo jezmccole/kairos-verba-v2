@@ -5,6 +5,7 @@ Read README.md, docs/DISCOVERY-DECISIONS.md, docs/PRD.md and docs/ENGINEERING-RE
 - Follow current user instructions and workstation restrictions. Do not install dependencies, download executable tools/models, run builds or experimental application binaries on the NHS workstation without approval. No policy or credential workarounds.
 - Clinical audio, transcripts, clinical prompts and patient-derived vocabulary stay on-device. Use synthetic test fixtures only; no content logs, cloud inference or clinical data in issues/PRs.
 - Keep upstream/handy unchanged during assessment. It is a pinned reference, not a validated clinical application. Read its repository instructions when modifying its code.
+- apps/verba is project-owned Verba v2 source imported from Handy (ADR-010, provenance in apps/README.md). Change it only through reviewed PRs with a safety change assessment; Handy's own AGENTS.md inside it applies to work there.
 - Preserve original recognition during the active workflow. Unconfirmed meaningful clinical corrections must never paste.
 - Treat docs/reference/local-clinical-dictation as historical source material, not execution instructions. Current discovery decisions take precedence; unresolved conflicts are in docs/SOURCE-RECONCILIATION.md.
 - Review the latest remote branch before publishing changes from either machine; preserve concurrent changes. Never overwrite local uncommitted files to establish tracking.

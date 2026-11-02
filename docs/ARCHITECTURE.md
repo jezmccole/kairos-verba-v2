@@ -1,5 +1,5 @@
 # Proposed technical architecture
-Status: target clinical design on the selected pinned Handy foundation. Proposed clinical components/controls are not yet verified implementations.
+Status: target clinical design on the selected Handy foundation, imported into apps/verba (ADR-010). Proposed clinical components/controls are not yet verified implementations.
 
 ## Local data flow
 Microphone -> bounded volatile audio buffer -> local ASR adapter -> immutable raw transcript -> deterministic formatting -> optional local model transformation -> safety comparison -> preview/confirmation -> explicit paste.
@@ -23,7 +23,7 @@ Suggestion records distinguish original span, proposed replacement, reason and u
 Store settings and approved dictionaries locally; no raw text in diagnostics, crash reports or model prompts sent to any service. Clinical prompts run only through local inference.
 
 ## Decisions deferred to comparison
-Handy is the selected application foundation at apps/verba; preserve its pinned source and licences. Source ownership/update strategy, exact local model runtimes, packaging, storage format, supported OS/hardware floors and approved dependency versions still require implementation assessment.
+Handy is the selected application foundation at apps/verba; imported as project-owned source (ADR-010); preserve its provenance and licences. Exact local model runtimes, packaging, storage format, supported OS/hardware floors and approved dependency versions still require implementation assessment.
 Native platform permissions and clipboard differences must be tested individually. No direct EHR integration or surrounding-text read is authorised by this design.
 
 ## Technical design (TDD): comparator-driven pipeline requirements

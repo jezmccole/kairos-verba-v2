@@ -1,4 +1,4 @@
-name: Handy Windows and Mac baseline
+name: Verba v2 (Handy-based) Windows and Mac build
 # Manual only (SR004): local Mac builds are the default; run this deliberately when
 # hosted Windows/Mac evidence is actually needed.
 on:
@@ -32,17 +32,9 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Acquire exact application baseline
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: cjpais/Handy
-          ref: 7bfb2e2c934b798bcf6e3627653aed2439996f89
-          path: apps/verba
-          persist-credentials: false
-      - name: Verify source revision
+      - name: Record application source tree
         shell: bash
-        run: |
-          test "$(git -C apps/verba rev-parse HEAD)" = "7bfb2e2c934b798bcf6e3627653aed2439996f89"
+        run: git rev-parse HEAD:apps/verba
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: latest
