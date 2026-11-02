@@ -2,7 +2,7 @@
 
 A new documentation-first workspace for a Kairos-branded, entirely local clinical dictation application for Windows and macOS. Intended primarily for clinicians, with potential wider NHS use.
 
-Status: preparation work is consolidated on `main`. Handy is the selected pinned foundation; product integration, privacy hardening and clinical evaluation remain pending. No clinical release is authorised.
+Status: preparation work is consolidated on `main`. Handy source is imported into `apps/verba` as the project-owned foundation (ADR-010); product integration, privacy hardening and clinical evaluation remain pending. No clinical release is authorised.
 
 Start with [project status and the single work pathway](docs/PROJECT-STATUS.md). Use `main` for the current agreed baseline; short-lived branches and PRs carry individual changes back into it.
 
@@ -17,7 +17,7 @@ Git status is recorded in [workspace verification](docs/WORKSPACE-VERIFICATION.m
 - [Engineering work queue](docs/ENGINEERING-READINESS.md)
 - [Pinned Handy reference and Mac clone instructions](upstream/README.md)
 
-Handy is pinned at `apps/verba` as the application baseline; `upstream/handy` preserves the assessment reference to the same source revision. These are not two application products. Historical hosted compilation is recorded in BASELINE.md; application builds now run only when manually requested. Clinical adaptations are not yet verified.
+Handy `7bfb2e2c` is imported at `apps/verba` as project-owned application source ([provenance](apps/README.md)); `upstream/handy` preserves the assessment reference to the same source revision. These are not two application products. Historical hosted compilation is recorded in BASELINE.md; application builds now run only when manually requested. Clinical adaptations are not yet verified.
 
 ## Read these documents
 - [Sources and limitations](docs/SOURCES.md)
@@ -36,7 +36,7 @@ Use synthetic examples only. Keep clinical audio, transcripts and clinical text 
 Use the selected Handy foundation and compare source before porting individual features. Preserve licences and attribution; project licensing is pending that assessment.
 
 ## Confirmed foundation and privacy contract
-Handy is the chosen application foundation. Existing Verba and MicLens supply verified features, tests and design lessons to integrate into that base. The current pinned reference is not yet a runnable Verba application.
+Handy is the chosen application foundation. Existing Verba and MicLens supply verified features, tests and design lessons to integrate into that base. The imported source is still unmodified Handy, not yet a runnable Verba application.
 Clinical transcription and processing must remain entirely on-device. User-initiated public practice-website lookups are permitted for find-my-staff-spellings, with review before dictionary import and no clinical content in requests. See [current decisions](docs/DECISIONS.md), ADR-006 and ADR-007.
 
 ## Reference code material
@@ -47,7 +47,7 @@ Clinical transcription and processing must remain entirely on-device. User-initi
 AGENTS.md, CLAUDE.md, Cursor rules and the PR template make safety impact assessment part of every change. The safety-traceability check validates structure only and must remain in future build pipelines.
 
 ## Application baseline and session freshness
-The pinned Handy application build target is [apps/verba](apps/verba). See [baseline scope/status](docs/BASELINE.md), [platform parity](docs/PARITY.md), and the mandatory [session-start review](docs/SESSION-START.md). No clinical use is authorised by successful compilation.
+The application build target is [apps/verba](apps/verba), imported Handy source ([provenance](apps/README.md)). See [baseline scope/status](docs/BASELINE.md), [platform parity](docs/PARITY.md), and the mandatory [session-start review](docs/SESSION-START.md). No clinical use is authorised by successful compilation.
 
 ## Heidi Dictate comparator requirements
 The [evaluation plan](docs/EVALUATION-PLAN.md) defines paired baseline/candidate/Heidi testing, evidence limits, synthetic recordings and semantic/privacy gates. Current PRD, architecture (TDD), roadmap, acceptance and safety records include R19–R23/AT23–AT27; benchmark execution and clinical validation remain pending.

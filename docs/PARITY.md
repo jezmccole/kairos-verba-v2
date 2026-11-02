@@ -3,7 +3,7 @@ A feature is complete only when shared behaviour and applicable platform checks 
 
 | Capability | Windows x64 | macOS ARM64 | Required evidence |
 |---|---|---|---|
-| Pinned source acquired | Local revision verified | Hosted checkout planned | Exact Handy SHA |
+| Imported source provenance | Same tree (one repo) | Same tree (one repo) | apps/verba tree hash matches the import record in apps/README.md, or later reviewed changes |
 | Frontend build | Hosted pending | Hosted pending | Baseline workflow |
 | Native debug compilation | Hosted pending | Hosted pending | Baseline workflow |
 | Local ASR/transformation | Not tested | Not tested | Synthetic offline/model suite |

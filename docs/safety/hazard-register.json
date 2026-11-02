@@ -1089,7 +1089,7 @@
       "owner_role": "Desktop engineer + clinical reviewer",
       "owner_name": null,
       "implementation_refs": [
-        "apps/verba branch verba/review-before-insert commit b9bf152d (local spike, not adopted; preserved as a patch on branch archive/verba-v2-review-before-insert-spike; see docs/safety/changes/CA-001-review-before-insert.md)"
+        "Spike commit b9bf152d (not adopted): patch backup/mac-2026-11-02/apps-verba-b9bf152-review-before-insert.patch on branch archive/verba-v2-review-before-insert-spike, applicable to imported apps/verba with git am --directory=apps/verba (ADR-010); local branch verba/review-before-insert remains only in the Mac's .git/modules/apps/verba. See docs/safety/changes/CA-001-review-before-insert.md"
       ],
       "verification_evidence_ids": [],
       "effectiveness_evidence_ids": [],
@@ -1181,6 +1181,16 @@
         "H003"
       ],
       "conclusion": "C016 implementation refs recorded; status stays proposed. Build, lint and unit-test checks pass on macOS only; AT22 not run, Windows not compiled, EHR targets untested. Source-ownership decision required before adoption. No risk accepted."
+    },
+    {
+      "id": "SR007",
+      "date": "2026-11-02",
+      "scope": "Source ownership (ADR-010): apps/verba converted from a submodule of upstream Handy to project-owned source imported unmodified from Handy 7bfb2e2c via git subtree --squash; hosted build workflow builds the in-repo tree. See CHANGE-ASSESSMENT.md SR007.",
+      "hazard_ids": [
+        "H010",
+        "H016"
+      ],
+      "conclusion": "No application behaviour change: imported tree hash equals Handy 7bfb2e2c. No control status, evidence or risk score changed. C016 spike apply route updated, not adopted. Clinical/CSO review of this record pending."
     }
   ]
 }
