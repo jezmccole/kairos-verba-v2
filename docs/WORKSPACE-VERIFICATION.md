@@ -5,7 +5,7 @@ Git fetch/authentication succeeded through the approved execution route. Local m
 
 The existing apps/verba repository is clean at 7bfb2e2c934b798bcf6e3627653aed2439996f89. Optional source references upstream/handy and reference/verba-v1 are registered but uninitialised, not deleted changes. No source dependencies/models installed or application builds/launches performed. Git operations in the restricted tool environment may still emit environment warnings; the approved execution route was used for verification.
 
-GitHub is authoritative, Mac is primary and Windows secondary. Important unpushed Mac work may still arrive; it has not been inspected, discarded or declared synchronised. Follow CONTRIBUTING.md to preserve it before updating/reconciling. Use PROJECT-STATUS.md for current navigation.
+GitHub is authoritative, Mac is primary and Windows secondary. Unpushed Mac work was inspected and preserved on 2 November 2026 (branch backup/mac-2026-11-02-handy-baseline) and its review-before-insert assessment reconciled into main as SR006; see safety/CHANGE-ASSESSMENT.md. Further older Mac work may still arrive. Follow CONTRIBUTING.md to preserve it before updating/reconciling. Use PROJECT-STATUS.md for current navigation.
 
 ## Historical intake record — superseded local status
 The statements below record 27 October intake limitations, not the repaired checkout's current state.

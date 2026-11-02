@@ -174,7 +174,7 @@ Update JSON and this readable view together. Git history plus change-review reco
 - Proposed control C016: Override baseline immediate-paste default as the current working default, not a fixed architectural gate; require an explicit confirm action before every insertion regardless of whether the safety reviewer flagged suggestions, using the existing review capture state. Experience-based (clinical and prior dictation-product use), not yet evidenced against this implementation; revisit through ordinary change-assessment as evidence accumulates, unlike the on-device-processing contract (ADR-007 in DECISIONS.md), which stays non-negotiable.
 - Owner role: Desktop engineer + clinical reviewer; named owner unassigned.
 - Requirements: R18, R05, R10. Planned verification: AT22 in [acceptance plan](../ACCEPTANCE-TESTS.md).
-- Implementation refs: none. Verification/effectiveness evidence: none. New hazards from controls: review pending.
+- Implementation refs: local spike `verba/review-before-insert` @ `b9bf152d`, not adopted (SR006, [CA-001](changes/CA-001-review-before-insert.md)). Verification/effectiveness evidence: none. New hazards from controls: review pending.
 - Initial risk: S/L/score not assessed. Residual risk: S/L/score not assessed. Clinical scenario interview and rationale pending.
 - Deployer control: Confirm the shipped build defaults to insertion review; any change to that default follows the documented change-assessment process; this is the current default, revisable via change-assessment (ADR-009).
 - Status: open; controls proposed; residual-risk acceptance not granted. Identified 27 October 2026. Review at affected change and before release.
