@@ -14,7 +14,7 @@ For an existing clean, synchronised checkout:
 ```text
 git submodule update --init upstream/handy
 ```
-Do not run these over the unsynchronised NHS Windows folder; see docs/WORKSPACE-VERIFICATION.md.
+The Windows parent checkout was repaired on 2 November 2026; check status before source initialisation and preserve unfinished work. See docs/WORKSPACE-VERIFICATION.md. Optional references remain uninitialised until needed.
 A standard clone without recursion leaves the reference directory unpopulated until initialisation. Never use a submodule update that follows moving upstream branches for a reproducible assessment.
 
 Before editing application code, choose whether to import Handy at repository root preserving upstream history or maintain an explicit application directory with a documented upstream update strategy. Do not maintain two desktop shells or add a Python service merely to reuse a small correction function.

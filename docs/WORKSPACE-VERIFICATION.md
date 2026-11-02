@@ -1,6 +1,14 @@
 # Workspace verification
 
-Current navigation, 2 November 2026: PRs #1–#3 are merged into `main`. Use [PROJECT-STATUS.md](PROJECT-STATUS.md) and the main branch for ongoing work. Branch-specific instructions and initial intake statements below are dated history, not a competing current plan. The NHS Windows parent folder remains an unsynchronised working folder; preserve its local files.
+## Current verification — 2 November 2026
+Git fetch/authentication succeeded through the approved execution route. Local main was aligned with origin/main at 81ecc2295fdaa495766e77e762289ac6f445c519 after comparing all parent-project files. Sixty original parent files, original Git metadata and a local-to-main difference report were preserved in the sibling Local-Git-repair-2026-11-02 folder. Parent working tree verified clean; main tracks origin/main and pull.ff=only is configured locally. No global Git settings or security policies were changed.
+
+The existing apps/verba repository is clean at 7bfb2e2c934b798bcf6e3627653aed2439996f89. Optional source references upstream/handy and reference/verba-v1 are registered but uninitialised, not deleted changes. No source dependencies/models installed or application builds/launches performed. Git operations in the restricted tool environment may still emit environment warnings; the approved execution route was used for verification.
+
+GitHub is authoritative, Mac is primary and Windows secondary. Important unpushed Mac work may still arrive; it has not been inspected, discarded or declared synchronised. Follow CONTRIBUTING.md to preserve it before updating/reconciling. Use PROJECT-STATUS.md for current navigation.
+
+## Historical intake record — superseded local status
+The statements below record 27 October intake limitations, not the repaired checkout's current state.
 Verified 27 October 2026.
 
 ## GitHub

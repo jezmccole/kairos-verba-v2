@@ -19,3 +19,6 @@ Keep real patient/incident evidence out of repository, cloud prompts and CI. Use
 
 ## Mandatory freshness review on every new request/session
 Follow docs/SESSION-START.md before planning/editing. Re-read actual relevant code and safety records; inspect status, HEAD/branch, latest remote changes and PR/check state. Preserve concurrent/uncommitted work. Prior chat context is not proof of current repository state. Report revision/dirty state and changed assumptions; check remote again before publishing. Record a portable handover with per-platform evidence.
+
+## Cross-device continuity
+Mac is the primary development machine, Windows secondary, and GitHub authoritative. Important older unpushed Mac work may still arrive. Preserve branches/commits and compare intent with main before integration; never discard work solely because it is older or force-reset/force-push to resolve divergence. Follow CONTRIBUTING.md for preservation and reconciliation. A clean Windows checkout does not establish that the Mac is synchronised.

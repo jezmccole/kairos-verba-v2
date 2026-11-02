@@ -17,4 +17,4 @@ On an approved environment with a clean synchronised checkout:
 ```text
 git submodule update --init upstream/handy reference/verba-v1
 ```
-A fresh clone may use --recurse-submodules. No package installation or build happens merely by fetching source. Follow repository and workstation instructions before execution; the NHS source-share folder remains an unsynchronised checkout.
+A fresh clone may use --recurse-submodules. No package installation or build happens merely by fetching source. Follow repository and workstation instructions before execution; the NHS parent checkout was repaired on 2 November 2026, but optional reference submodules remain uninitialised until needed. Check status first and preserve local work.

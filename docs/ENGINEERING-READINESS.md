@@ -20,6 +20,6 @@ Clinical-safety structural checks are installed. The optional Handy Windows/Mac 
 
 ## First approved Mac session
 Clone repository with submodules using upstream/README.md. Confirm checkout/revisions and read the comparison and source instructions. Inspect dependency/build prerequisites without installing. After approved setup, run baseline synthetic tests and measure offline capture/transcription; record exact commands and results.
-Comparator measurement and semantic regression belong to steps 5–7: follow EVALUATION-PLAN.md (R19–R23, AT23–AT27) rather than a parallel feature backlog.
+Comparator measurement and semantic regression belong to steps 5â€“7: follow EVALUATION-PLAN.md (R19â€“R23, AT23â€“AT27) rather than a parallel feature backlog.
 
-This Windows source-share folder remains unsynchronised with GitHub history. Use connector-reviewed changes until local Git authentication and clean checkout are established.
+The Windows parent checkout is now repaired and tracks origin/main (2 November 2026); see WORKSPACE-VERIFICATION.md. Mac remains the primary development machine. Preserve any older unpushed Mac work before reconciling with main; CONTRIBUTING.md defines the handoff.
