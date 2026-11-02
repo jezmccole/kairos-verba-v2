@@ -32,3 +32,6 @@ Safety impact: affected. Documentation defines proposed safeguards and evaluatio
 
 ## Relationship to existing decisions
 These are current evaluation and progression criteria, revisable through ordinary safety change assessment as evidence accumulates (ADR-009). ADR-007's on-device clinical-processing boundary remains non-negotiable. Existing R18/AT22 and H016/C016 retain explicit confirmation before every insertion, including clean output with no flagged suggestion; the comparator work does not re-enable immediate paste.
+
+## Repository consolidation — 2 November 2026
+Safety impact: none to clinical processing or control behaviour. Merges the already reviewed preparation/comparator records into main and corrects stale navigation/status statements. PROJECT-STATUS.md is a navigation index; maintained PRD, acceptance tests, canonical register, controls, scores and safety-case approvals remain unchanged. H001–H016/C001–C016 are not implemented, weakened or marked effective by this housekeeping. No new Exxx evidence or application execution. Top-three ranking, DCB0129 plan/log/report and DCB0160 mirror need no substantive change because no risk/control/transfer requirement changes. Human documentation review remains required; risk assessment and clinical approvals remain pending.

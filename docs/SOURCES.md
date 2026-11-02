@@ -1,5 +1,7 @@
 # Source register
 
+Current navigation, 2 November 2026: PRs #1–#3 are merged into `main`. Use [PROJECT-STATUS.md](PROJECT-STATUS.md) and the main branch for ongoing work. Branch-specific instructions and initial intake statements below are dated history, not a competing current plan. The NHS Windows parent folder remains an unsynchronised working folder; preserve its local files.
+
 Update 27 October 2026: the six historical document types below have now been recovered from existing Verba source. The table records the initial intake state; see [reconciliation](SOURCE-RECONCILIATION.md), [preserved pack](reference/local-clinical-dictation/PROVENANCE.md) and [initial comparison](INITIAL-SOURCE-ASSESSMENT.md) for current evidence. Exact original upload versions remain unverified.
 Recorded 27 October 2026.
 

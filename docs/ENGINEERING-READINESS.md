@@ -1,10 +1,10 @@
 # Engineering work queue
-Status: assessment/reference preparation, not runnable application.
+Status, 2 November 2026: consolidated on main; pinned Handy baseline exists, clinical adaptations remain pending. This is the single detailed engineering queue, linked from PROJECT-STATUS.md.
 
 | Order | Work item | Completion evidence |
 |---|---|---|
-| 1 | Complete source comparison including MicLens, release/main and staff discovery | Versioned evidence matrix and accepted application baseline decision |
-| 2 | Bring candidate Handy base into an application branch preserving notices/history | Documented upstream integration strategy, intact lockfiles and explicit packaging identity |
+| 1 | Complete feature-level source comparison including selected MicLens snapshot, release/main differences and staff discovery; retain the selected Handy foundation | Versioned integration evidence matrix against the already selected Handy baseline |
+| 2 | Establish project-owned writable source and upstream update strategy for pinned apps/verba, preserving notices/history | Documented upstream integration strategy, intact lockfiles and explicit packaging identity |
 | 3 | Enforce local-only clinical processing at backend boundary | Synthetic outbound-traffic test; remote/custom endpoints cannot receive clinical content |
 | 4 | Remove clinical history/prompt/audio persistence from default workflow | Synthetic canary absent from storage/logs across success, cancel and error |
 | 5 | Add raw/processed separation and confirmation gate | AT03/AT05/AT11/AT17 pass; no stale or unconfirmed output pasted |
@@ -16,8 +16,10 @@ Status: assessment/reference preparation, not runnable application.
 
 ## Repository preparation in this change
 Pinned Handy submodule reference, recovered six-source pack, licence provenance, initial comparison, conflict register, PR template, contributor rules and synthetic acceptance fixture seeds.
-No CI workflow is installed: copied upstream workflows could publish releases, download binaries or require secrets. Add a minimal controlled test workflow after choosing the application baseline.
+Clinical-safety structural checks are installed. The optional Handy Windows/Mac build workflow is manual-only; no build, release or deployment is triggered by this documentation consolidation. Keep copied upstream publishing workflows disabled.
 
 ## First approved Mac session
 Clone repository with submodules using upstream/README.md. Confirm checkout/revisions and read the comparison and source instructions. Inspect dependency/build prerequisites without installing. After approved setup, run baseline synthetic tests and measure offline capture/transcription; record exact commands and results.
+Comparator measurement and semantic regression belong to steps 5–7: follow EVALUATION-PLAN.md (R19–R23, AT23–AT27) rather than a parallel feature backlog.
+
 This Windows source-share folder remains unsynchronised with GitHub history. Use connector-reviewed changes until local Git authentication and clean checkout are established.
