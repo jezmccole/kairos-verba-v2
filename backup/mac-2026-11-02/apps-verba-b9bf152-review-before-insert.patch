@@ -1,0 +1,925 @@
+From b9bf152da91e9eaead21f8b55946945679830f84 Mon Sep 17 00:00:00 2001
+From: jezmccole <30532351+jezmccole@users.noreply.github.com>
+Date: Tue, 27 Oct 2026 19:24:06 +0000
+Subject: [PATCH] feat: hold every dictation for explicit review before insert
+ (H016/C016)
+
+Kairos Verba spike, not upstream Handy. R18 makes review-before-insert the
+default: no dictation reaches the target app without an explicit Insert,
+whether or not anything was flagged (ADR-009, revisable via change
+assessment).
+
+- review.rs: single-slot, in-memory hold; a newer dictation replaces (never
+  pastes) an older one; text dropped on insert, cancel, close or global cancel.
+- Captures the frontmost app when transcription ends; on Insert, brings it
+  back and confirms it is in front before pasting. If not, nothing is pasted
+  and the review window says so (H002/H003).
+- actions.rs: the existing paste thread is unchanged, moved into spawn_paste
+  and called only from review_confirm.
+- Review window (src/review) with Insert / Cancel; Esc cancels,
+  Cmd/Ctrl+Enter inserts; plain Enter does nothing.
+
+Verified on macOS: unit tests, clippy, fmt, lint, frontend and native
+build, dev launch. Not verified: AT22 manual run, Windows (code not
+compiled), EHR targets.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src-tauri/capabilities/default.json  |   2 +-
+ src-tauri/src/actions.rs             | 129 ++++----
+ src-tauri/src/lib.rs                 |   5 +
+ src-tauri/src/review.rs              | 438 +++++++++++++++++++++++++++
+ src-tauri/src/utils.rs               |   3 +
+ src/bindings.ts                      |  22 ++
+ src/i18n/locales/en/translation.json |  13 +
+ src/review/ReviewPanel.tsx           |  94 ++++++
+ src/review/index.html                |  12 +
+ src/review/main.tsx                  |  24 ++
+ vite.config.ts                       |   3 +-
+ 11 files changed, 682 insertions(+), 63 deletions(-)
+ create mode 100644 src-tauri/src/review.rs
+ create mode 100644 src/review/ReviewPanel.tsx
+ create mode 100644 src/review/index.html
+ create mode 100644 src/review/main.tsx
+
+diff --git a/src-tauri/capabilities/default.json b/src-tauri/capabilities/default.json
+index d051e547..c842c125 100644
+--- a/src-tauri/capabilities/default.json
++++ b/src-tauri/capabilities/default.json
+@@ -2,7 +2,7 @@
+   "$schema": "../gen/schemas/desktop-schema.json",
+   "identifier": "default",
+   "description": "Capabilities for the app",
+-  "windows": ["main", "recording_overlay"],
++  "windows": ["main", "recording_overlay", "review"],
+   "permissions": [
+     "core:default",
+     "opener:default",
+diff --git a/src-tauri/src/actions.rs b/src-tauri/src/actions.rs
+index c4d6e174..490382fd 100644
+--- a/src-tauri/src/actions.rs
++++ b/src-tauri/src/actions.rs
+@@ -67,6 +67,59 @@ fn emit_transcription_complete(
+     }
+ }
+ 
++/// Pastes reviewed text on its own thread and finishes the dictation.
++/// Only `review::confirm` calls this (H016/C016).
++pub(crate) fn spawn_paste(
++    ah: AppHandle,
++    final_text: String,
++    rm_for_paste: Arc<AudioRecordingManager>,
++    cancel_generation: u64,
++    session: u64,
++    sample_count: usize,
++    stop_time: Instant,
++) {
++    let ah_clone = ah.clone();
++    let paste_time = Instant::now();
++    // Off the main thread: paste sleeps between steps, and a
++    // paste into Handy's own windows needs the main thread free.
++    std::thread::Builder::new()
++        .name("paste".into())
++        .spawn(move || {
++            if rm_for_paste.was_cancelled_since(cancel_generation) {
++                debug!("Transcription operation cancelled before paste");
++                utils::hide_recording_overlay(&ah_clone);
++                set_tray_state(&ah_clone, TrayIconState::Idle);
++                return;
++            }
++
++            let outcome = match utils::paste(final_text, ah_clone.clone()) {
++                Ok(()) => {
++                    debug!("Text pasted successfully in {:?}", paste_time.elapsed());
++                    TranscriptionOutcome::Typed
++                }
++                Err(e) => {
++                    error!("Failed to paste transcription: {}", e);
++                    let _ = ah_clone.emit("paste-error", ());
++                    TranscriptionOutcome::Failed
++                }
++            };
++            // A new session may have started while
++            // this paste ran; the UI is now its.
++            if RECORDING_SESSION.load(Ordering::SeqCst) == session {
++                utils::hide_recording_overlay(&ah_clone);
++                set_tray_state(&ah_clone, TrayIconState::Idle);
++            }
++            emit_transcription_complete(&ah_clone, outcome, sample_count, stop_time);
++        })
++        .map(|_| ())
++        .unwrap_or_else(|e| {
++            error!("Failed to start the paste thread: {:?}", e);
++            utils::hide_recording_overlay(&ah);
++            set_tray_state(&ah, TrayIconState::Idle);
++            emit_transcription_complete(&ah, TranscriptionOutcome::Failed, sample_count, stop_time);
++        });
++}
++
+ /// Nothing to type: `Silent` if the microphone sent only zeros, else `Empty`.
+ fn empty_outcome(input_silent: bool) -> TranscriptionOutcome {
+     if input_silent {
+@@ -805,67 +858,21 @@ impl ShortcutAction for TranscribeAction {
+                                     stop_time,
+                                 );
+                             } else {
+-                                let ah_clone = ah.clone();
+-                                let paste_time = Instant::now();
+-                                let final_text = processed.final_text;
+-                                let rm_for_paste = Arc::clone(&rm);
+-                                // Taken before the paste thread exists, and so
+-                                // before the next session can start.
+-                                let session = RECORDING_SESSION.load(Ordering::SeqCst);
+-                                // Off the main thread: paste sleeps between steps, and a
+-                                // paste into Handy's own windows needs the main thread free.
+-                                std::thread::Builder::new()
+-                                    .name("paste".into())
+-                                    .spawn(move || {
+-                                        if rm_for_paste.was_cancelled_since(cancel_generation) {
+-                                            debug!(
+-                                                "Transcription operation cancelled before paste"
+-                                            );
+-                                            utils::hide_recording_overlay(&ah_clone);
+-                                            set_tray_state(&ah_clone, TrayIconState::Idle);
+-                                            return;
+-                                        }
+-
+-                                        let outcome =
+-                                            match utils::paste(final_text, ah_clone.clone()) {
+-                                                Ok(()) => {
+-                                                    debug!(
+-                                                        "Text pasted successfully in {:?}",
+-                                                        paste_time.elapsed()
+-                                                    );
+-                                                    TranscriptionOutcome::Typed
+-                                                }
+-                                                Err(e) => {
+-                                                    error!("Failed to paste transcription: {}", e);
+-                                                    let _ = ah_clone.emit("paste-error", ());
+-                                                    TranscriptionOutcome::Failed
+-                                                }
+-                                            };
+-                                        // A new session may have started while
+-                                        // this paste ran; the UI is now its.
+-                                        if RECORDING_SESSION.load(Ordering::SeqCst) == session {
+-                                            utils::hide_recording_overlay(&ah_clone);
+-                                            set_tray_state(&ah_clone, TrayIconState::Idle);
+-                                        }
+-                                        emit_transcription_complete(
+-                                            &ah_clone,
+-                                            outcome,
+-                                            sample_count,
+-                                            stop_time,
+-                                        );
+-                                    })
+-                                    .map(|_| ())
+-                                    .unwrap_or_else(|e| {
+-                                        error!("Failed to start the paste thread: {:?}", e);
+-                                        utils::hide_recording_overlay(&ah);
+-                                        set_tray_state(&ah, TrayIconState::Idle);
+-                                        emit_transcription_complete(
+-                                            &ah,
+-                                            TranscriptionOutcome::Failed,
+-                                            sample_count,
+-                                            stop_time,
+-                                        );
+-                                    });
++                                // Kairos Verba (H016/C016): hold for explicit
++                                // review; paste only after the user confirms.
++                                crate::review::request_review(
++                                    &ah,
++                                    crate::review::Delivery {
++                                        text: processed.final_text,
++                                        rm: Arc::clone(&rm),
++                                        cancel_generation,
++                                        // Taken before review, and so before
++                                        // the next session can start.
++                                        session: RECORDING_SESSION.load(Ordering::SeqCst),
++                                        sample_count,
++                                        stop_time,
++                                    },
++                                );
+                             }
+                         }
+                         Err(err) => {
+diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
+index 480fdc22..5181a8f0 100644
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -19,6 +19,7 @@ mod memory;
+ mod overlay;
+ mod paste_tx;
+ pub mod portable;
++mod review;
+ mod secure_input;
+ mod settings;
+ mod shortcut;
+@@ -216,6 +217,7 @@ fn initialize_core_logic(app_handle: &AppHandle) {
+     app_handle.manage(transcription_manager.clone());
+     app_handle.manage(history_manager.clone());
+     app_handle.manage(tray::TrayState::new());
++    app_handle.manage(review::ReviewState::new());
+     app_handle.manage(TranscriptionJobManager::new(app_handle));
+ 
+     // Note: Shortcuts are NOT initialized here.
+@@ -785,6 +787,9 @@ pub fn run(cli_args: CliArgs) {
+             commands::history::update_history_limit,
+             commands::history::update_recording_retention_period,
+             helpers::clamshell::is_laptop,
++            review::review_get_pending,
++            review::review_confirm,
++            review::review_cancel,
+         ])
+         .events(collect_events![
+             managers::history::HistoryUpdatePayload,
+diff --git a/src-tauri/src/review.rs b/src-tauri/src/review.rs
+new file mode 100644
+index 00000000..eaac6e41
+--- /dev/null
++++ b/src-tauri/src/review.rs
+@@ -0,0 +1,438 @@
++//! Review before insert (Kairos Verba R18, hazard H016, control C016).
++//!
++//! Every dictation is held in a review window until the user explicitly
++//! inserts or cancels it; nothing is pasted automatically. The text lives only
++//! in memory and is dropped on insert, cancel or replacement by a newer
++//! dictation. Before pasting, the app that was in front when the dictation
++//! finished is brought back and checked; if that fails, nothing is pasted.
++
++use crate::managers::audio::AudioRecordingManager;
++use crate::tray::{set_tray_state, TrayIconState};
++use crate::utils;
++use log::{debug, warn};
++use serde::Serialize;
++use specta::Type;
++use std::sync::{Arc, Mutex, MutexGuard};
++use std::time::{Duration, Instant};
++use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
++
++const REVIEW_WINDOW: &str = "review";
++const REVIEW_PENDING_EVENT: &str = "review-pending";
++const FOCUS_TIMEOUT: Duration = Duration::from_millis(1500);
++const FOCUS_POLL: Duration = Duration::from_millis(25);
++
++/// Everything the paste needs once the user confirms.
++pub struct Delivery {
++    pub text: String,
++    pub rm: Arc<AudioRecordingManager>,
++    pub cancel_generation: u64,
++    pub session: u64,
++    pub sample_count: usize,
++    pub stop_time: Instant,
++}
++
++/// Where the text should go: the app in front when the dictation finished.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum Target {
++    /// Another app: a process id on macOS, a window handle on Windows.
++    External(isize),
++    /// Handy's own main window (e.g. the onboarding test field).
++    Handy,
++}
++
++struct Pending<D> {
++    id: u64,
++    delivery: D,
++    target: Option<Target>,
++}
++
++/// Holds at most one dictation awaiting review.
++struct Slot<D> {
++    next_id: u64,
++    pending: Option<Pending<D>>,
++}
++
++impl<D> Slot<D> {
++    fn new() -> Self {
++        Self {
++            next_id: 0,
++            pending: None,
++        }
++    }
++
++    /// Holds `delivery`, discarding (never pasting) any earlier one.
++    fn hold(&mut self, delivery: D, target: Option<Target>) -> u64 {
++        self.next_id += 1;
++        self.pending = Some(Pending {
++            id: self.next_id,
++            delivery,
++            target,
++        });
++        self.next_id
++    }
++
++    /// Takes the pending dictation, but only if it is the one the user saw.
++    fn take(&mut self, id: u64) -> Option<Pending<D>> {
++        match &self.pending {
++            Some(p) if p.id == id => self.pending.take(),
++            _ => None,
++        }
++    }
++
++    /// Puts back a taken dictation, unless a newer one has arrived since.
++    fn restore(&mut self, pending: Pending<D>) {
++        if self.pending.is_none() {
++            self.pending = Some(pending);
++        }
++    }
++
++    fn clear(&mut self) {
++        self.pending = None;
++    }
++
++    fn target(&self) -> Option<Target> {
++        self.pending.as_ref().and_then(|p| p.target)
++    }
++}
++
++pub struct ReviewState(Mutex<Slot<Delivery>>);
++
++impl ReviewState {
++    pub fn new() -> Self {
++        Self(Mutex::new(Slot::new()))
++    }
++
++    fn lock(&self) -> MutexGuard<'_, Slot<Delivery>> {
++        self.0.lock().unwrap_or_else(|e| e.into_inner())
++    }
++}
++
++/// What the review window shows.
++#[derive(Clone, Debug, Serialize, Type)]
++pub struct ReviewPayload {
++    pub id: u64,
++    pub text: String,
++}
++
++/// Holds a finished dictation for review instead of pasting it.
++pub fn request_review(app: &AppHandle, delivery: Delivery) {
++    let review_visible = app
++        .get_webview_window(REVIEW_WINDOW)
++        .and_then(|w| w.is_visible().ok())
++        .unwrap_or(false);
++    let state = app.state::<ReviewState>();
++    let payload = {
++        let mut slot = state.lock();
++        let target = match foreground::capture() {
++            Some(t) => Some(Target::External(t)),
++            // Handy itself is in front. If that is because the review window
++            // is open, keep the earlier dictation's target; otherwise the
++            // user was dictating into Handy's own window.
++            None if review_visible => slot.target(),
++            None => Some(Target::Handy),
++        };
++        let text = delivery.text.clone();
++        let id = slot.hold(delivery, target);
++        ReviewPayload { id, text }
++    };
++
++    utils::hide_recording_overlay(app);
++    set_tray_state(app, TrayIconState::Idle);
++    show_window(app);
++    if let Err(e) = app.emit(REVIEW_PENDING_EVENT, payload) {
++        warn!("Failed to emit review pending: {e}");
++    }
++}
++
++/// Drops any dictation awaiting review (global cancel).
++pub fn discard(app: &AppHandle) {
++    if let Some(state) = app.try_state::<ReviewState>() {
++        state.lock().clear();
++    }
++    hide_window(app);
++}
++
++#[tauri::command]
++#[specta::specta]
++pub fn review_get_pending(app: AppHandle) -> Option<ReviewPayload> {
++    let state = app.state::<ReviewState>();
++    let slot = state.lock();
++    slot.pending.as_ref().map(|p| ReviewPayload {
++        id: p.id,
++        text: p.delivery.text.clone(),
++    })
++}
++
++/// Inserts the reviewed dictation. Errors are codes the review window maps to
++/// messages: `stale`, `cancelled`, `target_unknown`, `target_lost`.
++#[tauri::command]
++#[specta::specta]
++pub async fn review_confirm(app: AppHandle, id: u64) -> Result<(), String> {
++    let state = app.state::<ReviewState>();
++    let pending = state.lock().take(id).ok_or("stale")?;
++
++    if pending
++        .delivery
++        .rm
++        .was_cancelled_since(pending.delivery.cancel_generation)
++    {
++        hide_window(&app);
++        return Err("cancelled".into());
++    }
++    let Some(target) = pending.target else {
++        state.lock().restore(pending);
++        return Err("target_unknown".into());
++    };
++
++    hide_window(&app);
++    let focus_app = app.clone();
++    let focused = tauri::async_runtime::spawn_blocking(move || match target {
++        Target::External(t) => foreground::activate(t, FOCUS_TIMEOUT),
++        Target::Handy => focus_main_window(&focus_app),
++    })
++    .await
++    .unwrap_or(false);
++
++    if !focused {
++        warn!("Review target could not be brought to the front; not pasting");
++        state.lock().restore(pending);
++        show_window(&app);
++        return Err("target_lost".into());
++    }
++
++    debug!("Review confirmed; pasting into the original target");
++    let d = pending.delivery;
++    crate::actions::spawn_paste(
++        app.clone(),
++        d.text,
++        d.rm,
++        d.cancel_generation,
++        d.session,
++        d.sample_count,
++        d.stop_time,
++    );
++    Ok(())
++}
++
++#[tauri::command]
++#[specta::specta]
++pub fn review_cancel(app: AppHandle, id: u64) {
++    let state = app.state::<ReviewState>();
++    // A stale id means a newer dictation is on screen; leave it alone.
++    if state.lock().take(id).is_some() {
++        debug!("Review cancelled; dictation discarded");
++        hide_window(&app);
++    }
++}
++
++fn show_window(app: &AppHandle) {
++    let window = match app.get_webview_window(REVIEW_WINDOW) {
++        Some(w) => w,
++        None => match build_window(app) {
++            Some(w) => w,
++            None => return,
++        },
++    };
++    let _ = window.show();
++    let _ = window.set_focus();
++}
++
++fn hide_window(app: &AppHandle) {
++    if let Some(window) = app.get_webview_window(REVIEW_WINDOW) {
++        let _ = window.hide();
++    }
++}
++
++fn build_window(app: &AppHandle) -> Option<tauri::WebviewWindow> {
++    let mut builder = WebviewWindowBuilder::new(
++        app,
++        REVIEW_WINDOW,
++        WebviewUrl::App("src/review/index.html".into()),
++    )
++    .title("Review dictation")
++    .inner_size(480.0, 260.0)
++    .min_inner_size(360.0, 200.0)
++    .resizable(true)
++    .maximizable(false)
++    .minimizable(false)
++    .always_on_top(true)
++    .center()
++    .visible(false);
++
++    if let Some(data_dir) = crate::portable::data_dir() {
++        builder = builder.data_directory(data_dir.join("webview"));
++    }
++
++    match builder.build() {
++        Ok(window) => {
++            // Closing the window counts as cancel: the dictation is dropped.
++            let handle = app.clone();
++            window.on_window_event(move |event| {
++                if let WindowEvent::CloseRequested { api, .. } = event {
++                    api.prevent_close();
++                    discard(&handle);
++                }
++            });
++            Some(window)
++        }
++        Err(e) => {
++            warn!("Failed to create review window: {e}");
++            None
++        }
++    }
++}
++
++fn focus_main_window(app: &AppHandle) -> bool {
++    let Some(window) = app.get_webview_window("main") else {
++        return false;
++    };
++    if !window.is_visible().unwrap_or(false) {
++        return false;
++    }
++    let _ = window.set_focus();
++    wait_until(FOCUS_TIMEOUT, || window.is_focused().unwrap_or(false))
++}
++
++fn wait_until(timeout: Duration, mut done: impl FnMut() -> bool) -> bool {
++    let start = Instant::now();
++    loop {
++        if done() {
++            return true;
++        }
++        if start.elapsed() >= timeout {
++            return false;
++        }
++        std::thread::sleep(FOCUS_POLL);
++    }
++}
++
++/// The frontmost app, as a process id. `None` if it is Handy or unknown.
++#[cfg(target_os = "macos")]
++mod foreground {
++    use objc2_app_kit::{NSApplicationActivationOptions, NSRunningApplication, NSWorkspace};
++    use std::time::Duration;
++
++    fn frontmost_pid() -> Option<i32> {
++        NSWorkspace::sharedWorkspace()
++            .frontmostApplication()
++            .map(|app| app.processIdentifier())
++    }
++
++    pub fn capture() -> Option<isize> {
++        let pid = frontmost_pid()?;
++        if pid as u32 == std::process::id() {
++            None
++        } else {
++            Some(pid as isize)
++        }
++    }
++
++    /// Brings the app back and confirms it is frontmost.
++    pub fn activate(pid: isize, timeout: Duration) -> bool {
++        let pid = pid as i32;
++        let Some(app) = NSRunningApplication::runningApplicationWithProcessIdentifier(pid) else {
++            return false;
++        };
++        app.activateWithOptions(NSApplicationActivationOptions::ActivateAllWindows);
++        super::wait_until(timeout, || frontmost_pid() == Some(pid))
++    }
++}
++
++/// The foreground window handle. `None` if it is Handy's or there is none.
++#[cfg(target_os = "windows")]
++mod foreground {
++    use std::time::Duration;
++    use windows::Win32::Foundation::HWND;
++    use windows::Win32::UI::WindowsAndMessaging::{
++        GetForegroundWindow, GetWindowThreadProcessId, SetForegroundWindow,
++    };
++
++    pub fn capture() -> Option<isize> {
++        let hwnd = unsafe { GetForegroundWindow() };
++        if hwnd.is_invalid() {
++            return None;
++        }
++        let mut pid = 0u32;
++        unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid as *mut u32)) };
++        if pid == std::process::id() {
++            None
++        } else {
++            Some(hwnd.0 as isize)
++        }
++    }
++
++    /// Brings the window back and confirms it is in the foreground.
++    pub fn activate(handle: isize, timeout: Duration) -> bool {
++        let hwnd = HWND(handle as *mut core::ffi::c_void);
++        let _ = unsafe { SetForegroundWindow(hwnd) };
++        super::wait_until(timeout, || unsafe { GetForegroundWindow() } == hwnd)
++    }
++}
++
++/// Not supported elsewhere: insert always fails visibly, nothing is pasted.
++#[cfg(not(any(target_os = "macos", target_os = "windows")))]
++mod foreground {
++    use std::time::Duration;
++
++    pub fn capture() -> Option<isize> {
++        None
++    }
++
++    pub fn activate(_handle: isize, _timeout: Duration) -> bool {
++        false
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn hold_replaces_earlier_dictation() {
++        let mut slot = Slot::new();
++        let first = slot.hold("first", None);
++        let second = slot.hold("second", None);
++        assert_ne!(first, second);
++        assert!(slot.take(first).is_none());
++        assert_eq!(slot.take(second).map(|p| p.delivery), Some("second"));
++    }
++
++    #[test]
++    fn take_rejects_stale_id_and_keeps_current() {
++        let mut slot = Slot::new();
++        let id = slot.hold("text", None);
++        assert!(slot.take(id + 1).is_none());
++        assert!(slot.take(id).is_some());
++        assert!(slot.take(id).is_none(), "a dictation is taken only once");
++    }
++
++    #[test]
++    fn clear_drops_text() {
++        let mut slot = Slot::new();
++        let id = slot.hold("text", None);
++        slot.clear();
++        assert!(slot.pending.is_none());
++        assert!(slot.take(id).is_none());
++    }
++
++    #[test]
++    fn restore_does_not_overwrite_newer_dictation() {
++        let mut slot = Slot::new();
++        let old = slot.hold("old", None);
++        let taken = slot.take(old).unwrap();
++        let new = slot.hold("new", None);
++        slot.restore(taken);
++        assert!(slot.take(old).is_none());
++        assert_eq!(slot.take(new).map(|p| p.delivery), Some("new"));
++    }
++
++    #[test]
++    fn restore_returns_dictation_after_failed_insert() {
++        let mut slot = Slot::new();
++        let id = slot.hold("text", Some(Target::External(7)));
++        let taken = slot.take(id).unwrap();
++        slot.restore(taken);
++        assert_eq!(slot.target(), Some(Target::External(7)));
++        assert!(slot.take(id).is_some());
++    }
++}
+diff --git a/src-tauri/src/utils.rs b/src-tauri/src/utils.rs
+index cff6c441..5db57202 100644
+--- a/src-tauri/src/utils.rs
++++ b/src-tauri/src/utils.rs
+@@ -120,6 +120,9 @@ pub fn cancel_current_operation(app: &AppHandle) {
+     set_tray_state(app, crate::tray::TrayIconState::Idle);
+     hide_recording_overlay(app);
+ 
++    // Drop any dictation awaiting review (H016/C016)
++    crate::review::discard(app);
++
+     // Unload model if immediate unload is enabled. Done before notifying the
+     // coordinator, so a recording started next always loads afresh; it
+     // doesn't wait for the cancelled work, so it never blocks this thread.
+diff --git a/src/bindings.ts b/src/bindings.ts
+index 9902fa6a..e53624fa 100644
+--- a/src/bindings.ts
++++ b/src/bindings.ts
+@@ -1027,6 +1027,24 @@ async isLaptop() : Promise<Result<boolean, string>> {
+     if(e instanceof Error) throw e;
+     else return { status: "error", error: e  as any };
+ }
++},
++async reviewGetPending() : Promise<ReviewPayload | null> {
++    return await TAURI_INVOKE("review_get_pending");
++},
++/**
++ * Inserts the reviewed dictation. Errors are codes the review window maps to
++ * messages: `stale`, `cancelled`, `target_unknown`, `target_lost`.
++ */
++async reviewConfirm(id: number) : Promise<Result<null, string>> {
++    try {
++    return { status: "ok", data: await TAURI_INVOKE("review_confirm", { id }) };
++} catch (e) {
++    if(e instanceof Error) throw e;
++    else return { status: "error", error: e  as any };
++}
++},
++async reviewCancel(id: number) : Promise<void> {
++    await TAURI_INVOKE("review_cancel", { id });
+ }
+ }
+ 
+@@ -1344,6 +1362,10 @@ export type RecordingStateEvent = { phase: RecordingPhase }
+  * A retired ONNX model found on disk.
+  */
+ export type RetiredModel = { id: string; name: string; size_mb: number; replacement_repo: string }
++/**
++ * What the review window shows.
++ */
++export type ReviewPayload = { id: number; text: string }
+ export type SecretMap = Partial<{ [key in string]: string }>
+ export type SecureInputStatus = { 
+ /**
+diff --git a/src/i18n/locales/en/translation.json b/src/i18n/locales/en/translation.json
+index 96bb5ec8..6aa4d8d9 100644
+--- a/src/i18n/locales/en/translation.json
++++ b/src/i18n/locales/en/translation.json
+@@ -970,5 +970,18 @@
+     "learnMore": "How to fix",
+     "recorderBlocked": "Can't record shortcuts right now — macOS Secure Input is blocking key events. Resolve the Secure Input warning first.",
+     "dismiss": "Dismiss"
++  },
++  "review": {
++    "title": "Review before inserting",
++    "textLabel": "Dictated text",
++    "empty": "Nothing waiting for review.",
++    "insert": "Insert",
++    "cancel": "Cancel",
++    "errors": {
++      "stale": "A newer dictation replaced this one. Nothing was inserted.",
++      "cancelled": "This dictation was cancelled. Nothing was inserted.",
++      "targetUnknown": "Couldn't tell which app to insert into. Nothing was inserted. Cancel, click into the target and dictate again.",
++      "targetLost": "Couldn't bring the target app back to the front. Nothing was inserted. Try Insert again, or Cancel."
++    }
+   }
+ }
+diff --git a/src/review/ReviewPanel.tsx b/src/review/ReviewPanel.tsx
+new file mode 100644
+index 00000000..f6e4303a
+--- /dev/null
++++ b/src/review/ReviewPanel.tsx
+@@ -0,0 +1,94 @@
++import { listen } from "@tauri-apps/api/event";
++import React, { useCallback, useEffect, useState } from "react";
++import { useTranslation } from "react-i18next";
++import { commands, type ReviewPayload } from "@/bindings";
++import { Button } from "@/components/ui/Button";
++
++// Kairos Verba R18/H016/C016: every dictation waits here for an explicit
++// Insert. Nothing reaches the target app without it.
++const ERROR_KEYS: Record<string, string> = {
++  stale: "review.errors.stale",
++  cancelled: "review.errors.cancelled",
++  target_unknown: "review.errors.targetUnknown",
++  target_lost: "review.errors.targetLost",
++};
++
++const ReviewPanel: React.FC = () => {
++  const { t } = useTranslation();
++  const [pending, setPending] = useState<ReviewPayload | null>(null);
++  const [error, setError] = useState<string | null>(null);
++  const [busy, setBusy] = useState(false);
++
++  useEffect(() => {
++    commands.reviewGetPending().then(setPending);
++    const unlisten = listen<ReviewPayload>("review-pending", (event) => {
++      setPending(event.payload);
++      setError(null);
++      setBusy(false);
++    });
++    return () => {
++      unlisten.then((fn) => fn());
++    };
++  }, []);
++
++  const insert = useCallback(async () => {
++    if (!pending || busy) return;
++    setBusy(true);
++    setError(null);
++    const result = await commands.reviewConfirm(pending.id);
++    setBusy(false);
++    if (result.status === "ok") {
++      setPending(null);
++    } else {
++      setError(ERROR_KEYS[result.error] ?? "review.errors.targetLost");
++    }
++  }, [pending, busy]);
++
++  const cancel = useCallback(async () => {
++    if (!pending) return;
++    await commands.reviewCancel(pending.id);
++    setPending(null);
++    setError(null);
++  }, [pending]);
++
++  useEffect(() => {
++    const onKey = (e: KeyboardEvent) => {
++      if (e.key === "Escape") {
++        e.preventDefault();
++        cancel();
++      } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
++        e.preventDefault();
++        insert();
++      }
++    };
++    window.addEventListener("keydown", onKey);
++    return () => window.removeEventListener("keydown", onKey);
++  }, [insert, cancel]);
++
++  return (
++    <main className="flex h-screen flex-col gap-3 bg-background p-4 text-text">
++      <h1 className="text-sm font-semibold">{t("review.title")}</h1>
++      <p
++        className="flex-1 overflow-y-auto whitespace-pre-wrap rounded-lg border border-line bg-wash p-3 text-sm select-text"
++        aria-label={t("review.textLabel")}
++      >
++        {pending?.text ?? t("review.empty")}
++      </p>
++      {error && (
++        <p role="alert" className="text-sm text-error">
++          {t(error)}
++        </p>
++      )}
++      <div className="flex justify-end gap-2">
++        <Button variant="secondary" onClick={cancel} disabled={!pending}>
++          {t("review.cancel")}
++        </Button>
++        <Button onClick={insert} disabled={!pending || busy}>
++          {t("review.insert")}
++        </Button>
++      </div>
++    </main>
++  );
++};
++
++export default ReviewPanel;
+diff --git a/src/review/index.html b/src/review/index.html
+new file mode 100644
+index 00000000..6a73bff3
+--- /dev/null
++++ b/src/review/index.html
+@@ -0,0 +1,12 @@
++<!doctype html>
++<html lang="en" dir="ltr">
++  <head>
++    <meta charset="utf-8" />
++    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++    <title>Review dictation</title>
++  </head>
++  <body>
++    <div id="root"></div>
++    <script type="module" src="/src/review/main.tsx"></script>
++  </body>
++</html>
+diff --git a/src/review/main.tsx b/src/review/main.tsx
+new file mode 100644
+index 00000000..40db6f5d
+--- /dev/null
++++ b/src/review/main.tsx
+@@ -0,0 +1,24 @@
++import React from "react";
++import ReactDOM from "react-dom/client";
++import { listen } from "@tauri-apps/api/event";
++import ReviewPanel from "./ReviewPanel";
++import {
++  applyTheme,
++  getStoredTheme,
++  syncThemeFromSettings,
++} from "@/lib/utils/theme";
++import type { Theme } from "@/bindings";
++import { syncLanguageFromSettings } from "@/i18n";
++import "@/App.css";
++
++// Own webview, so theme and language are synced here as in the overlay.
++applyTheme(getStoredTheme());
++syncThemeFromSettings();
++syncLanguageFromSettings();
++listen<Theme>("theme-changed", (event) => applyTheme(event.payload));
++
++ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
++  <React.StrictMode>
++    <ReviewPanel />
++  </React.StrictMode>,
++);
+diff --git a/vite.config.ts b/vite.config.ts
+index 85224fa3..c2781fac 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -17,12 +17,13 @@ export default defineConfig(async () => ({
+     },
+   },
+ 
+-  // Multiple entry points: the main app and the overlay
++  // Multiple entry points: the main app, the overlay and the review window
+   build: {
+     rollupOptions: {
+       input: {
+         main: resolve(__dirname, "index.html"),
+         overlay: resolve(__dirname, "src/overlay/index.html"),
++        review: resolve(__dirname, "src/review/index.html"),
+       },
+     },
+   },
+-- 
+2.49.0
+
