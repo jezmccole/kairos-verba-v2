@@ -23,3 +23,8 @@ target/
 dist/
 build/
 __pycache__/
+
+# Handy source tracked in apps/verba (ADR-010): UI sounds, VAD model and settings code collide with the guards above
+!apps/verba/src/components/settings/models/
+!apps/verba/src-tauri/resources/models/
+!apps/verba/src-tauri/resources/*.wav
